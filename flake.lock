@@ -2,9 +2,7 @@
   "nodes": {
     "craftapps": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1795637134,
@@ -71,27 +69,8 @@
     },
     "gaze": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
-      "locked": {
-        "lastModified": 1795627809,
-        "narHash": "sha256-Oim9Q+vqC6XOzCRCMPWwJoY+c3KfvSYLZUoi7dxYfMU=",
-        "owner": "GunduLabs",
-        "repo": "gaze",
-        "rev": "fe11635a17ebe2cdb3326933dd492034965ef51a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "GunduLabs",
-        "ref": "v0.5.3",
-        "repo": "gaze",
-        "type": "github"
-      }
-    },
-    "gaze-src": {
-      "flake": false,
       "locked": {
         "lastModified": 1795627809,
         "narHash": "sha256-Oim9Q+vqC6XOzCRCMPWwJoY+c3KfvSYLZUoi7dxYfMU=",
@@ -109,9 +88,7 @@
     },
     "helium": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "utils": "utils"
       },
       "locked": {
@@ -131,9 +108,7 @@
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "pre-commit": "pre-commit",
         "rust-overlay": "rust-overlay"
       },
@@ -153,16 +128,14 @@
     },
     "metrolist": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
-        "lastModified": 1795735930,
-        "narHash": "sha256-qwd0AmMcaLeY4jqAf/mr07E8jqjqUATS+SUDXPgX2Js=",
+        "lastModified": 1795831789,
+        "narHash": "sha256-qebolX+VS67/DIlmUI+cMGiEpPlLlJkrJYpmC93owH0=",
         "owner": "MetrolistGroup",
         "repo": "Metrolist",
-        "rev": "7e9c907d214923b01cf4d08285a0ee0e10abb406",
+        "rev": "dd8d66ae9f426c00296b90c7413fb2a6e51b8fb2",
         "type": "github"
       },
       "original": {
@@ -173,20 +146,16 @@
     },
     "nix-cachyos-kernel": {
       "inputs": {
-        "flake-compat": [
-          "lanzaboote",
-          "pre-commit",
-          "flake-compat"
-        ],
+        "flake-compat": ["lanzaboote", "pre-commit", "flake-compat"],
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795741760,
-        "narHash": "sha256-HlnL2pmxTSz/ql/1AGsHhiP5Rdj26QSsI4kcm6BxAMw=",
+        "lastModified": 1795826707,
+        "narHash": "sha256-Vp8DehfkzNRa+zOL7qU5y+M8FpTdS/k60br1vggwf24=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "2294a3b7da84c589792b586e66d9989400977977",
+        "rev": "a7007e69122c80d09252224b19cc5ad466627217",
         "type": "github"
       },
       "original": {
@@ -213,9 +182,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1795690694,
@@ -233,11 +200,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795713569,
-        "narHash": "sha256-I0H06mgyqmKSDgT38iT09G4O5tmnCRiYhhQNNNgONg0=",
+        "lastModified": 1795806733,
+        "narHash": "sha256-ZkGdjCTaVJ1e8rt0N4dB8COgnM8xeJ2mffBdWHY7ccc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "171cb8d3b7fb1dfee5d7d4e11db06bd42201653f",
+        "rev": "0c08d75a1e6735054cfad1a121a4a7083dfe9034",
         "type": "github"
       },
       "original": {
@@ -280,11 +247,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1795546490,
+        "narHash": "sha256-fD1nLSQM8tFob51/thCOr49JIAIjoqybAY27/+hwZQI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
         "type": "github"
       },
       "original": {
@@ -296,9 +263,7 @@
     },
     "opentubex": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
@@ -317,21 +282,14 @@
     },
     "packaging-nixos-apps": {
       "inputs": {
-        "crane": [
-          "lanzaboote",
-          "crane"
-        ],
-        "gaze-src": "gaze-src",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
-        "lastModified": 1795715735,
-        "narHash": "sha256-3M7bbt5Rdb5icyEiJBPsbyywysNhKO7/8a8asK4NlPA=",
+        "lastModified": 1795854154,
+        "narHash": "sha256-OG17AM632rmNLX/r66FJO4kVU82EytvXMZeAf5AHRMQ=",
         "ref": "refs/heads/master",
-        "rev": "e33e1adb071580804c690b697cde69d775bc5a9d",
-        "revCount": 81,
+        "rev": "c2af57cbd083811bcf7f2b43fee05575c84ba015",
+        "revCount": 89,
         "type": "git",
         "url": "https://github.com/fizzflip/packaging-nixos-apps.git"
       },
@@ -343,10 +301,7 @@
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
-        "nixpkgs": [
-          "lanzaboote",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["lanzaboote", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1793686154,
@@ -381,10 +336,7 @@
     },
     "rust-overlay": {
       "inputs": {
-        "nixpkgs": [
-          "lanzaboote",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["lanzaboote", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1793870170,
@@ -402,9 +354,7 @@
     },
     "silentSDDM": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1793825007,
@@ -437,9 +387,7 @@
     },
     "treefmt-nix": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1795615686,

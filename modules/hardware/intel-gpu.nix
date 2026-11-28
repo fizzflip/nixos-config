@@ -30,6 +30,17 @@ in
       default = "9a78";
       description = "Hexadecimal PCI device ID for 11th Gen Tiger Lake GPU.";
     };
+
+    psrMode = lib.mkOption {
+      type = lib.types.enum [
+        (-1)
+        0
+        1
+        2
+      ];
+      default = 1;
+      description = "Intel i915 Panel Self-Refresh mode (-1=chip default, 0=disabled, 1=PSR1, 2=PSR2).";
+    };
   };
 
   config = lib.mkIf cfg.enable (
@@ -66,7 +77,7 @@ in
             [
               "i915.enable_guc=3"
               "i915.enable_fbc=1"
-              "i915.enable_psr=1"
+              "i915.enable_psr=${toString cfg.psrMode}"
             ];
 
         # Hardware-accelerated media environment variables

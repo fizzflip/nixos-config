@@ -61,8 +61,8 @@ Lowers latency and strips desktop background tasks:
 
 ### Intel Tiger Lake Workstation (`hosts/laptop/`)
 
-- **Kernel**: CachyOS latest kernel (`linux-cachyos-latest-lto`) targeting native `x86_64-v4` microarchitecture with Clang ThinLTO, sched-ext support, and pre-built binaries via `cache.lantian.pub`.
-- **GPU**: Iris Xe (Gen 12) on `i915` with GuC/HuC firmware (`i915.enable_guc=3`), framebuffer compression, and panel self-refresh.
+- **Kernel**: Upstream Zen kernel (`pkgs.linuxPackages_zen`) with interactive desktop tuning and `sched-ext` support.
+- **GPU**: Iris Xe (Gen 12) on `i915` with GuC/HuC firmware (`i915.enable_guc=3`), framebuffer compression, and PSR2 Selective Update (`i915.enable_psr=2`).
 - **Video & Compute**: Intel Media Driver (`iHD`), Compute Runtime (OpenCL), and Intel VPL.
 - **Storage**: Btrfs with `compress=zstd:1`, `noatime`, `discard=async`, and Kyber I/O scheduler targeting 2ms read latency.
 - **RAM Builds**: `/tmp` and `nix-daemon` scratch space both live in `tmpfs` (100% RAM limit, backing into 7.5 GiB zRAM swap with `zstd`). This keeps intermediate compilation artifacts out of the NVMe drive's NAND flash.

@@ -44,12 +44,14 @@
   # Enable Lanzaboote UEFI Secure Boot
   my.security.secureboot.enable = true;
 
-  # CachyOS latest kernel (x86-64-v4 microarchitecture with Clang ThinLTO & sched-ext support)
-  boot.kernelPackages =
-    inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux."linuxPackages-cachyos-latest-lto-x86_64-v4";
+  # Zen kernel (upstream nixpkgs interactive desktop tuning with sched-ext support)
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   # Hardware acceleration & laptop power tuning
-  my.hardware.intelGpu.enable = true;
+  my.hardware.intelGpu = {
+    enable = true;
+    psrMode = 2; # Enable up to PSR2 (Selective Update)
+  };
   my.hardware.powerManagement.enable = true;
 
   # Enable NextDNS encrypted resolver with hostname-only privacy and RAM caching
