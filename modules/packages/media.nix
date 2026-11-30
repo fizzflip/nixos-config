@@ -16,19 +16,14 @@ lib.mkIf (!config.my.packages.minimal) {
     pkgs.mochi
     pkgs.foliate
     pkgs.obsidian
+
+    inputs.packaging-nixos-apps.packages.${pkgs.stdenv.hostPlatform.system}.bitchord-desktop-revived
   ]
   ++
     lib.optionals (inputs ? opentubex && inputs.opentubex.packages ? ${pkgs.stdenv.hostPlatform.system})
       [
         (inputs.opentubex.packages.${pkgs.stdenv.hostPlatform.system}.opentubex
           or inputs.opentubex.packages.${pkgs.stdenv.hostPlatform.system}.default
-        )
-      ]
-  ++
-    lib.optionals (inputs ? metrolist && inputs.metrolist.packages ? ${pkgs.stdenv.hostPlatform.system})
-      [
-        (inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.default
-          or inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.metrolist
         )
       ];
 }

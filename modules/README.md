@@ -92,7 +92,7 @@ modules/
 - **Fish Shell**: Two-line `starship` prompt with terminal palette integration. Custom aliases: `rfluid`, `rminimal`, `nfmt`, `ncheck`, `nclean`, `nlog`.
 - **System Monitoring**: Rockbottom (`rb` anomaly analyzer), `btop`, `htop`, `fastfetch`, and `powertop`.
 - **Network Telemetry**: spectraNET eBPF real-time monitor (`snetd`) tracking per-socket traffic and IP reputation, paired with `snet` CLI and GUI.
-- **Desktop Applications**: ArtCraft suite, Zed, Antigravity IDE, Helium Browser, Mullvad Browser, Metrolist KMP, OpenTubeX, mpv, and Foliate.
+- **Desktop Applications**: ArtCraft suite, Zed, Antigravity IDE, Helium Browser, Mullvad Browser, Bitchord, OpenTubeX, mpv, and Foliate.
 
 ## 3. Options Reference
 
@@ -118,7 +118,7 @@ Primary user switches declared in `modules/core/options.nix`:
 | `my.services.gaze.enable`                   | `bool`    | `false`                | Gaze biometric facial authentication daemon and UI.          |
 | `my.services.spectranet.enable`             | `bool`    | `false`                | spectraNET eBPF network monitor, CLI, and GUI.               |
 | `my.services.printing.enable`               | `bool`    | `false`                | CUPS print daemon and Avahi printer discovery.               |
-| `my.services.android.enable`                | `bool`    | `false`                | Waydroid container runtime and Android tools.                |
+| `my.services.android.enable`                | `bool`    | `false`                | Waydroid container runtime (IDE/SDK moved to devshells/).   |
 | `my.services.virtualisation.enable`         | `bool`    | `false`                | Libvirt/KVM virtualization stack with QEMU and SWTPM.        |
 | `my.services.virtualisation.windows.enable` | `bool`    | `false`                | Windows guest VM configuration and VirtIO drivers.           |
 | `my.users.nini.enable`                      | `bool`    | `false`                | Secondary user profile `nini`.                               |

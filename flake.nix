@@ -20,7 +20,6 @@
     packaging-nixos-apps = {
       url = "git+https://github.com/fizzflip/packaging-nixos-apps.git";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.crane.follows = "lanzaboote/crane";
     };
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
@@ -28,10 +27,6 @@
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    metrolist = {
-      url = "github:MetrolistGroup/Metrolist";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     gaze = {

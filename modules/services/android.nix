@@ -19,8 +19,6 @@ in
     };
 
     environment.systemPackages = [
-      pkgs.android-tools
-      pkgs.android-studio
       pkgs.waydroid-helper
     ];
   };

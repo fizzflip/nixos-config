@@ -54,6 +54,9 @@
   };
   my.hardware.powerManagement.enable = true;
 
+  # Allow physical Android USB debugging (adb in devshells) on base boot without needing lab
+  users.users.${config.my.user.name}.extraGroups = [ "adbusers" ];
+
   # Enable NextDNS encrypted resolver with hostname-only privacy and RAM caching
   my.services.nextdns.enable = true;
 
@@ -86,7 +89,6 @@
 
   # Isolated specialisation for Kryoto Desktop gaming stack with CachyOS kernel
   specialisation.gaming.configuration = {
-    system.nixos.tags = [ "gaming" ];
     my.packages.gaming.enable = true;
 
     # CachyOS kernel (x86-64-v4 microarchitecture with BORE scheduler & Clang ThinLTO)
