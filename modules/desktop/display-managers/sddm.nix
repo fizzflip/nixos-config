@@ -51,7 +51,7 @@ in
     services.displayManager.sddm = {
       wayland.enable = lib.mkOverride 90 true;
       wayland.compositor = "kwin";
-      extraPackages = [ pkgs.bibata-cursors ];
+      extraPackages = [ (import ../components/bibata-cursors.nix pkgs) ];
       settings = {
         General = {
           GreeterEnvironment = lib.mkForce "QML2_IMPORT_PATH=${config.programs.silentSDDM.package'}/share/sddm/themes/silent/components/,QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_PATH=/run/current-system/sw/share/icons,XCURSOR_THEME=Bibata-Modern-Classic,XCURSOR_SIZE=24";

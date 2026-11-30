@@ -75,7 +75,7 @@
       pkgs.gnome-disk-utility
 
       # GTK Theme & Cursors
-      pkgs.bibata-cursors
+      (import ../components/bibata-cursors.nix pkgs)
 
       # Colors
       pkgs.wallust

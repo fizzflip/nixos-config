@@ -67,8 +67,8 @@ in
       "d /home/${config.my.user.name}/.vms/iso 0700 ${config.my.user.name} users -"
       "d /home/${config.my.user.name}/.vms/xml 0700 ${config.my.user.name} users -"
       "d /home/${config.my.user.name}/.vms/scripts 0700 ${config.my.user.name} users -"
-      "L+ /home/${config.my.user.name}/.vms/iso/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
-      "L+ /var/lib/libvirt/images/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
+      # "L+ /home/${config.my.user.name}/.vms/iso/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
+      # "L+ /var/lib/libvirt/images/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
     ];
   };
 }
