@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "craftapps": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796033139,
-        "narHash": "sha256-yDqE8mUKxpUNE57kPMJ1Obz+6kRZaYKdzvLkD6r9fOo=",
-        "owner": "Devitek",
-        "repo": "artcraft-nixos",
-        "rev": "442c48107a8fe1d6aecea60c35f06c4af321757e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Devitek",
-        "repo": "artcraft-nixos",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -227,11 +207,11 @@
     },
     "nixpkgs-x86_64-darwin": {
       "locked": {
-        "lastModified": 1794756927,
-        "narHash": "sha256-IfuPcOpwC+bYvBdtUhA9hHhY7xV7k9T5LeOTZFiJB4o=",
+        "lastModified": 1795370043,
+        "narHash": "sha256-s/0jq8usZtLVOolYBwmyUmd3JsfAu7w3FU+a0dgMqSY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "b349185bb79c7cf7ad8ea8c097931730bf473c71",
+        "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
         "type": "github"
       },
       "original": {
@@ -265,11 +245,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
-        "lastModified": 1795649776,
-        "narHash": "sha256-YlVjxOco+mFaHox6/0XwSGzlQhMBhOdIh32k8+chMOk=",
+        "lastModified": 1796071995,
+        "narHash": "sha256-JsQjH5EX2TEpr+xYycY7nFZm1qEcyQg6++GBVMQ0X0A=",
         "owner": "OpenTubeX",
         "repo": "nix",
-        "rev": "8b94e20919224c881193a003bc1af651c87d0c78",
+        "rev": "a374c64bfbeee29839c0c3dccbe518705ac33fc3",
         "type": "github"
       },
       "original": {
@@ -322,7 +302,6 @@
     },
     "root": {
       "inputs": {
-        "craftapps": "craftapps",
         "gaze": "gaze",
         "helium": "helium",
         "lanzaboote": "lanzaboote",

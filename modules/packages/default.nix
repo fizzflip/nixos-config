@@ -15,7 +15,7 @@
       enable = lib.mkOption {
         type = lib.types.bool;
         default = !config.my.packages.minimal;
-        description = "Enable the ArtCraft applications (PdfCraft, WordCraft, DeckCraft, GridCraft, VectorCraft, PhotoCraft) from github:Devitek/artcraft-nixos.";
+        description = "Enable the ArtCraft applications (PdfCraft, WordCraft, DeckCraft, GridCraft, VectorCraft, PhotoCraft) from nixpkgs.";
       };
     };
   };

@@ -10,7 +10,7 @@ lib.mkIf (!config.my.packages.minimal) {
     # Video/Audio
     pkgs.mpv
     pkgs.yt-dlp
-    pkgs.ffmpeg-headless
+    pkgs.ffmpeg
 
     # Reading/Note-taking
     pkgs.mochi

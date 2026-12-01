@@ -33,10 +33,6 @@
       url = "github:GunduLabs/gaze/v0.5.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    craftapps = {
-      url = "github:Devitek/artcraft-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
