@@ -4,18 +4,28 @@
   nixConfig = {
     extra-substituters = [
       "https://nixpkgs-unfree.cachix.org"
+      "https://nix-community.cachix.org"
+      "https://cache.numtide.com"
     ];
     extra-trusted-public-keys = [
       "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Keep llm-agents on its own locked nixpkgs so opencode hits cache.numtide.com
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
-    { nixpkgs, ... }:
+    {
+      nixpkgs,
+      llm-agents,
+      ...
+    }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -58,6 +68,7 @@
           pkgs.cmake
           pkgs.ninja
           pkgs.android-tools
+          llm-agents.packages.${system}.opencode
         ];
 
         ANDROID_HOME = androidHome;
