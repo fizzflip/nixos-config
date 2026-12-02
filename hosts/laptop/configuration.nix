@@ -12,9 +12,11 @@
 
   networking.hostName = "laptop";
 
-  # Disable OpenSSH daemon and Avahi mDNS network discovery
+  # Disable OpenSSH daemon
   my.services.ssh.enable = false;
-  my.services.avahi.enable = false;
+
+  # Enable CUPS printing, SANE scanning, Avahi mDNS discovery, and GUI tools
+  my.services.printing.enable = true;
 
   # Enable scheduled Btrfs extent-level deduplication via duperemove
   my.services.dedup.enable = true;
