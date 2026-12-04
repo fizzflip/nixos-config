@@ -24,7 +24,10 @@ in
     services.thermald.enable = true;
     # Non-adaptive mode prevents crash on machines without complete DPTF/PSVT ACPI tables, with service sandboxing
     systemd.services.thermald.serviceConfig = {
-      ExecStart = lib.mkForce "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable";
+      ExecStart = lib.mkForce [
+        ""
+        "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable"
+      ];
       ProtectSystem = "strict";
       ProtectHome = true;
       PrivateNetwork = true;

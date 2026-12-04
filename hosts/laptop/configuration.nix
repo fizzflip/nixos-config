@@ -16,7 +16,7 @@
   my.services.ssh.enable = false;
 
   # Enable CUPS printing, SANE scanning, Avahi mDNS discovery, and GUI tools
-  my.services.printing.enable = true;
+  my.services.printing.enable = false;
 
   # Enable scheduled Btrfs extent-level deduplication via duperemove
   my.services.dedup.enable = true;

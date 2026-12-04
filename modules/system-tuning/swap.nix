@@ -14,6 +14,7 @@ _: {
       "vm.swappiness" = 180; # Aggressively push cold anonymous pages to zram before evicting cache
       "vm.watermark_boost_factor" = 0; # Prevents latency spikes during memory fragmentation
       "vm.watermark_scale_factor" = 125; # Keeps the kernel from stressing out when RAM gets low
+      "vm.min_free_kbytes" = 65536; # Reserve 64 MiB for atomic/order-0 kernel allocations under zram pressure
       "vm.page-cluster" = 0; # Crucial: Disables swap read-ahead
       "vm.vfs_cache_pressure" = 50; # Retain directory/inode metadata in RAM longer
       "vm.dirty_bytes" = 268435456; # 256 MiB maximum unwritten pages

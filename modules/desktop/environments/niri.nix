@@ -73,6 +73,7 @@
       pkgs.polkit_gnome
       pkgs.xwayland-satellite
       pkgs.gnome-disk-utility
+      pkgs.wsdd
 
       # GTK Theme & Cursors
       (import ../components/bibata-cursors.nix pkgs)
