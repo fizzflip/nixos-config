@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -13,6 +14,7 @@
   config = lib.mkIf (config.my.desktop.environment == "niri") {
     programs.niri = {
       enable = true;
+      package = inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.niri_git;
       # Route FileChooser portal to xdg-desktop-portal-gtk instead of Nautilus
       useNautilus = false;
     };

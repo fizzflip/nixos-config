@@ -8,8 +8,8 @@
 lib.mkIf (!config.my.packages.minimal) {
   environment.systemPackages = [
     # Video/Audio
-    pkgs.mpv
-    pkgs.yt-dlp
+    inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.mpv-vapoursynth
+    inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.yt-dlp_git
     pkgs.ffmpeg
 
     # Reading/Note-taking

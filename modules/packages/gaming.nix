@@ -10,18 +10,17 @@ let
 in
 {
   options.my.packages.gaming = {
-    enable = lib.mkEnableOption "Gaming software stack (Kryoto Desktop launcher, GameMode, Gamescope, MangoHud)";
+    enable = lib.mkEnableOption "Gaming software stack (Kryoto Desktop launcher, GameMode, MangoHud)";
   };
 
   config = lib.mkIf cfg.enable {
     programs = {
       gamemode.enable = true;
-      gamescope.enable = true;
     };
 
     environment.systemPackages = [
       inputs.packaging-nixos-apps.packages.${pkgs.stdenv.hostPlatform.system}.kryoto-desktop
-      pkgs.mangohud
+      inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.mangohud_git
     ];
   };
 }

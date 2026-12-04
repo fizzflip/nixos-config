@@ -49,6 +49,9 @@ in
         hardware.intelgpu.driver = cfg.driver;
       })
       {
+        # Bleeding-edge Mesa / Intel ANV from chaotic-cx/nyx (cached on nyx-cache.chaotic.cx)
+        chaotic.mesa-git.enable = true;
+
         # Core drivers for 11th Gen (Tiger Lake) Intel Iris Xe Graphics
         hardware.graphics = {
           extraPackages = [

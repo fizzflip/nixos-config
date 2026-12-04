@@ -21,6 +21,7 @@
     ./desktop/default.nix
 
     # External flake modules
+    inputs.chaotic.nixosModules.default
     inputs.gaze.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.nix-flatpak.nixosModules.nix-flatpak

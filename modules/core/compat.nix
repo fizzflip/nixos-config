@@ -32,7 +32,7 @@
       pkgs.systemd
       pkgs.libglvnd
       pkgs.mesa
-      pkgs.vulkan-loader
+      pkgs.vulkanPackages_latest.vulkan-loader
       pkgs.wayland
       pkgs.wayland-protocols
       pkgs.libdecor
