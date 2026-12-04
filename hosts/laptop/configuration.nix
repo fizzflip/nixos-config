@@ -12,11 +12,8 @@
 
   networking.hostName = "laptop";
 
-  # Disable OpenSSH daemon
+  # Disable OpenSSH daemon (printing, scanning, and Avahi are enabled only in the lab specialisation)
   my.services.ssh.enable = false;
-
-  # Enable CUPS printing, SANE scanning, Avahi mDNS discovery, and GUI tools
-  my.services.printing.enable = false;
 
   # Enable scheduled Btrfs extent-level deduplication via duperemove
   my.services.dedup.enable = true;
@@ -71,6 +68,7 @@
   specialisation.lab.configuration = {
     my.services.virtualisation.enable = true;
     my.services.android.enable = true;
+    my.services.printing.enable = true;
     users.users.${config.my.user.name}.extraGroups = [
       "adbusers"
       "podman"
