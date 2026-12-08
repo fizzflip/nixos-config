@@ -18,15 +18,19 @@ in
 
   config = lib.mkIf cfg.enable {
     powerManagement.enable = true;
+    powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
     # SATA Link Power Management (ALPM): enables DIPM/HIPM link sleep without disk dropouts
     powerManagement.scsiLinkPolicy = "med_power_with_dipm";
 
-    services.thermald.enable = true;
-    # Non-adaptive mode prevents crash on machines without complete DPTF/PSVT ACPI tables, with service sandboxing
+    services.thermald = {
+      enable = true;
+      configFile = ./thermal-conf.xml;
+    };
+    # Dynamic 82C x86_pkg_temp + PPCC policy (--ignore-default-control prevents DPTF override)
     systemd.services.thermald.serviceConfig = {
       ExecStart = lib.mkForce [
         ""
-        "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable"
+        "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable --ignore-default-control --config-file ${./thermal-conf.xml}"
       ];
       ProtectSystem = "strict";
       ProtectHome = true;
@@ -36,6 +40,11 @@ in
       MemoryDenyWriteExecute = true;
       NoNewPrivileges = true;
     };
+
+    # Enforce "cool" platform_profile at early boot (earliest firmware fan ramp)
+    systemd.tmpfiles.rules = [
+      "w /sys/class/platform-profile/platform-profile-0/profile - - - - cool"
+    ];
 
     # Red Hat / Fedora power management & hardware tuning
     services.tuned = {
