@@ -7,11 +7,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796404688,
-        "narHash": "sha256-HzueyTaQ1wWoeB2qxEHc+RpfRRnBQchpFHZpGPBdyrE=",
+        "lastModified": 1796695947,
+        "narHash": "sha256-KrhruQyfm7n1REZcPpTv/f/SplDM5ZaUk1oLeFFeLJU=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "6d43764afc3f20a4791857efaf106da62294173d",
+        "rev": "00887b2ff91b8ee225944118255c046038700215",
         "type": "github"
       },
       "original": {
@@ -113,11 +113,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796289682,
-        "narHash": "sha256-cdBdte2louIvdYwL0VC+vDIcvOmC3GqbhcRYLMZcras=",
+        "lastModified": 1796469794,
+        "narHash": "sha256-LoAUS+cHY3js9oXsEUY6C105Ky+uSOu+XAWAL8lo+Hc=",
         "owner": "schembriaiden",
         "repo": "helium-browser-nix-flake",
-        "rev": "4c3bc1540f3b8974194d95809b235af6ff540bfd",
+        "rev": "77fc1936850b4cf2f10275bbbbe237b445e32d55",
         "type": "github"
       },
       "original": {
@@ -134,11 +134,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -181,11 +181,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796360282,
-        "narHash": "sha256-XgLrUH85BRRXv9hZWb2MANTIr+LHpAbskvqNUOqY0ec=",
+        "lastModified": 1796709524,
+        "narHash": "sha256-fMlDtn502IUZSeyjFfd4O1k4pmSBRmdGeDK1IGZatAg=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "3d3fd73bf8eec09af69a681c23321dadc091bae3",
+        "rev": "b99bd631a41cd2a3fed010a305826ade1b664b72",
         "type": "github"
       },
       "original": {
@@ -217,11 +217,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796139414,
-        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "lastModified": 1796585350,
+        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
         "type": "github"
       },
       "original": {
@@ -276,11 +276,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796294078,
-        "narHash": "sha256-5IgEvRSczvTqDjAjoFyZSVPS67GxWSTKrcBepJylzaw=",
+        "lastModified": 1796695514,
+        "narHash": "sha256-vieMCQJYo+5GbBPTc14n1w714maPQAzrB9ezzGdR8K4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "106a27cc58e9502a6faeea413a0206a6d517c66b",
+        "rev": "4daff3a7bf1d0afbe8d58122c3d31eb669aa3659",
         "type": "github"
       },
       "original": {
@@ -314,11 +314,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
-        "lastModified": 1796342916,
-        "narHash": "sha256-IrKViCuBWv4mCmHfJd3fRI6Z4akvd/W5qRBuOjZ0p+c=",
+        "lastModified": 1796595894,
+        "narHash": "sha256-kPMdn9gzrvAG6Ue3WfHF64YPYlRi3A6O/+72NLUJpdA=",
         "owner": "OpenTubeX",
         "repo": "nix",
-        "rev": "b1115ffb61bca57fb497871efadb019ec8372240",
+        "rev": "ecbaef23649f3e043252cc47301f23680c676ca2",
         "type": "github"
       },
       "original": {
@@ -334,11 +334,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796280730,
-        "narHash": "sha256-SIVCDwwfjBwVLQhuQLHU2Mk59I0bQ+iFegr2IwtSa98=",
+        "lastModified": 1796656123,
+        "narHash": "sha256-wIjMibGMfXnxjS2R0//fJJrLY8H7zS9snPTX/AaPEsQ=",
         "ref": "refs/heads/master",
-        "rev": "1604a68f238979713e7f2ddb585de52f00009fda",
-        "revCount": 97,
+        "rev": "2e0507e1385be9d991d2fa38e6e65c69c43a8876",
+        "revCount": 99,
         "type": "git",
         "url": "https://github.com/fizzflip/packaging-nixos-apps.git"
       },
@@ -448,11 +448,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
