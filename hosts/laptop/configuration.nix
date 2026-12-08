@@ -117,12 +117,12 @@
 
   # Safe A/B test: present one coherent Windows 2015 OSI string to firmware.
   # Boot the "acpi-osi" entry to test; boot the normal entry to revert.
-  specialisation.acpi-osi.configuration = {
-    boot.kernelParams = [
-      "acpi_osi=!"
-      ''acpi_osi="Windows 2015"''
-    ];
-  };
+  # specialisation.acpi-osi.configuration = {
+  #   boot.kernelParams = [
+  #     "acpi_osi=!"
+  #     ''acpi_osi="Windows 2015"''
+  #   ];
+  # };
 
   #   specialisation.wifi-audit.configuration = {
   #     # Pre-regression LTS kernel. 6.6.162 is the recommended balance.

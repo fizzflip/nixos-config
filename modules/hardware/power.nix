@@ -46,7 +46,9 @@ in
       "w /sys/class/platform-profile/platform-profile-0/profile - - - - cool"
     ];
 
-    # Red Hat / Fedora power management & hardware tuning
+    # Red Hat / Fedora power management & hardware tuning (A/B benchmark winner:
+    # dynamic_balanced + 82C thermald holds 82.2C avg / 88.0C peak @ 3299 MHz, 2110 RPM, +0 throttles
+    # vs static_cool_no_tuned at 73.9C avg @ 2992 MHz, 3034 RPM; powersave drops to 62.0C @ 1441 MHz)
     services.tuned = {
       enable = true;
       ppdSupport = true; # Emulates power-profiles-daemon D-Bus API for KDE/GNOME
