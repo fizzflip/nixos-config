@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.my.packages.gaming;
+  sys = pkgs.stdenv.hostPlatform.system;
 in
 {
   options.my.packages.gaming = {
@@ -19,8 +20,8 @@ in
     };
 
     environment.systemPackages = [
-      inputs.packaging-nixos-apps.packages.${pkgs.stdenv.hostPlatform.system}.kryoto-desktop
-      inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.mangohud_git
+      inputs.packaging-nixos-apps.packages.${sys}.kryoto-desktop
+      inputs.chaotic.packages.${sys}.mangohud_git
     ];
   };
 }

@@ -5,6 +5,9 @@
   pkgs,
   ...
 }:
+let
+  sys = pkgs.stdenv.hostPlatform.system;
+in
 {
   imports = [
     ../components/dux.nix
@@ -14,25 +17,11 @@
   config = lib.mkIf (config.my.desktop.environment == "niri") {
     programs.niri = {
       enable = true;
-      package = inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.niri_git;
+      package = inputs.chaotic.packages.${sys}.niri_git;
       # Route FileChooser portal to xdg-desktop-portal-gtk instead of Nautilus
       useNautilus = false;
     };
     programs.xwayland.enable = true;
-    programs.dconf = {
-      enable = true;
-      profiles.user.databases = [
-        {
-          settings = {
-            "org/gnome/desktop/interface" = {
-              icon-theme = "Adwaita";
-              cursor-theme = "Bibata-Modern-Classic";
-              color-scheme = "prefer-dark";
-            };
-          };
-        }
-      ];
-    };
 
     xdg.portal = {
       enable = true;
@@ -76,9 +65,6 @@
       pkgs.xwayland-satellite
       pkgs.gnome-disk-utility
       pkgs.wsdd
-
-      # GTK Theme & Cursors
-      (import ../components/bibata-cursors.nix pkgs)
 
       # Colors
       pkgs.wallust

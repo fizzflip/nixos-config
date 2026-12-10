@@ -1,4 +1,10 @@
-{ inputs, ... }: {
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
+{
   nixpkgs.config.allowUnfree = true;
 
   imports = [
@@ -27,7 +33,7 @@
     inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.packaging-nixos-apps.nixosModules.spectranet
   ];
-  environment.sessionVariables = {
+  environment.sessionVariables = lib.mkIf (config.my.desktop.environment != "none") {
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
     SDL_VIDEODRIVER = "wayland,x11";

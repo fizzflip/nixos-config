@@ -22,28 +22,17 @@ in
     # SATA Link Power Management (ALPM): enables DIPM/HIPM link sleep without disk dropouts
     powerManagement.scsiLinkPolicy = "med_power_with_dipm";
 
-    services.thermald = {
-      enable = true;
-      configFile = ./thermal-conf.xml;
-    };
-    # Dynamic 82C x86_pkg_temp + PPCC policy (--ignore-default-control prevents DPTF override)
-    systemd.services.thermald.serviceConfig = {
-      ExecStart = lib.mkForce [
-        ""
-        "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable --ignore-default-control --config-file ${./thermal-conf.xml}"
-      ];
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateNetwork = true;
-      ProtectKernelModules = true;
-      ProtectControlGroups = true;
-      MemoryDenyWriteExecute = true;
-      NoNewPrivileges = true;
-    };
+    boot.kernelParams = [
+      "pcie_aspm=force"
+      "pcie_aspm.policy=powersave"
+      "usbcore.autosuspend=2"
+    ];
 
-    # Enforce "cool" platform_profile at early boot (earliest firmware fan ramp)
-    systemd.tmpfiles.rules = [
-      "w /sys/class/platform-profile/platform-profile-0/profile - - - - cool"
+    services.thermald.enable = true;
+    # Dynamic 82C x86_pkg_temp + PPCC policy (--ignore-default-control prevents DPTF override)
+    systemd.services.thermald.serviceConfig.ExecStart = lib.mkForce [
+      ""
+      "${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable --ignore-default-control --config-file ${./thermal-conf.xml}"
     ];
 
     # Red Hat / Fedora power management & hardware tuning (A/B benchmark winner:
@@ -59,8 +48,11 @@ in
       };
     };
 
-    # Declarative udev rules for Runtime PM & Peripheral responsiveness
+    # Declarative udev rules for Runtime PM & early platform profile tuning
     services.udev.extraRules = ''
+      # Enforce "cool" platform_profile as soon as the platform-profile sysfs class attaches
+      ACTION=="add", SUBSYSTEM=="platform-profile", ATTR{profile}="cool"
+
       # Enable Runtime Power Management for all PCI devices (unlocks Tiger Lake CPU Package C8/C10 states)
       ACTION=="add", SUBSYSTEM=="pci", ATTR{power/control}="auto"
 

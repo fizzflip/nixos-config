@@ -5,6 +5,7 @@
   ...
 }:
 let
+  cfg = config.my.services.printing;
   isDesktop = config.my.desktop.environment != "none";
   isKde = config.my.desktop.environment == "kde";
 in
@@ -13,7 +14,7 @@ in
     enable = lib.mkEnableOption "CUPS printing, SANE scanning, and GUI management";
   };
 
-  config = lib.mkIf config.my.services.printing.enable {
+  config = lib.mkIf cfg.enable {
     # Enable CUPS
     services.printing.enable = true;
 
@@ -34,7 +35,7 @@ in
     ];
 
     # Enable Avahi for network printer/scanner discovery (crucial for Wi-Fi printers)
-    my.services.avahi.enable = true;
+    my.services.avahi.enable = lib.mkDefault true;
 
     # GUI printer and scanner management on desktop environments
     programs.system-config-printer.enable = lib.mkIf isDesktop true;

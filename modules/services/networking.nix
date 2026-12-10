@@ -3,6 +3,21 @@
   lib,
   ...
 }:
+let
+  hasGuestBridges = config.my.services.virtualisation.enable || config.my.services.android.enable;
+  activeBridges =
+    lib.optional config.my.services.virtualisation.enable "virbr0"
+    ++ lib.optional config.my.services.android.enable "waydroid0";
+  bridgeIfs = lib.concatMapStringsSep ", " (iface: ''"${iface}"'') activeBridges;
+  bridgeInterfaceRules = lib.genAttrs activeBridges (_: {
+    allowedTCPPorts = [ 53 ];
+    allowedUDPPorts = [
+      53
+      67
+    ];
+  });
+  hasLocalSend = config.my.desktop.environment != "none" && !config.my.packages.minimal;
+in
 {
   # Network configuration
   systemd.services.NetworkManager-wait-online.enable = false;
@@ -37,8 +52,8 @@
     };
   };
 
-  # Enable IPv4 forwarding for Waydroid and VM bridge routing
-  boot.kernel.sysctl = {
+  # Enable IPv4 forwarding only when Waydroid or libvirt bridges are active
+  boot.kernel.sysctl = lib.mkIf hasGuestBridges {
     "net.ipv4.ip_forward" = 1;
     "net.ipv4.conf.all.forwarding" = 1;
   };
@@ -46,44 +61,31 @@
   # Hardened NixOS Firewall Configuration
   networking.firewall = {
     enable = true;
-    filterForward = true;
+    filterForward = hasGuestBridges;
 
-    # Removed virbr0 and waydroid0 from trustedInterfaces.
-    # Guests are no longer granted unrestricted access to host ports; loopback remains trusted.
+    # Guests are never granted unrestricted access to host ports; loopback remains trusted
     trustedInterfaces = [ "lo" ];
 
-    # Granular Ingress Control: Only allow DHCP (67) and DNS (53) from guest bridges
-    interfaces."virbr0" = {
-      allowedTCPPorts = [ 53 ];
-      allowedUDPPorts = [
-        53
-        67
-      ];
-    };
-    interfaces."waydroid0" = {
-      allowedTCPPorts = [ 53 ];
-      allowedUDPPorts = [
-        53
-        67
-      ];
-    };
-
     # LocalSend file transfer and discovery (restricted to host physical LAN)
-    allowedTCPPorts = lib.mkIf (!config.my.packages.minimal) [ 53317 ];
-    allowedUDPPorts = lib.mkIf (!config.my.packages.minimal) [ 53317 ];
+    allowedTCPPorts = lib.mkIf hasLocalSend [ 53317 ];
+    allowedUDPPorts = lib.mkIf hasLocalSend [ 53317 ];
+  }
+  // lib.optionalAttrs hasGuestBridges {
+    # Granular Ingress Control: Only allow DHCP (67) and DNS (53) from active guest bridges
+    interfaces = bridgeInterfaceRules;
 
     extraInputRules = ''
       # Drop all other ingress attempts from guest bridges to host ports (LocalSend 53317, dev servers, etc.)
-      iifname { "virbr0", "waydroid0" } drop
+      iifname { ${bridgeIfs} } drop
     '';
 
     extraForwardRules = ''
       # Prevent guest VMs and Waydroid from probing host physical LAN (RFC1918) or cross-subnets
-      iifname { "virbr0", "waydroid0" } ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } drop
-      iifname { "virbr0", "waydroid0" } ip6 daddr { fc00::/7, fe80::/10 } drop
+      iifname { ${bridgeIfs} } ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } drop
+      iifname { ${bridgeIfs} } ip6 daddr { fc00::/7, fe80::/10 } drop
 
       # Allow guest VMs and containers to forward out to public Internet (WAN)
-      iifname { "virbr0", "waydroid0" } accept
+      iifname { ${bridgeIfs} } accept
     '';
   };
 }

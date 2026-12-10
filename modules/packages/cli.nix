@@ -5,6 +5,9 @@
   pkgs,
   ...
 }:
+let
+  sys = pkgs.stdenv.hostPlatform.system;
+in
 {
   programs.nh.enable = true;
   environment.systemPackages = [
@@ -31,8 +34,12 @@
     pkgs.fastfetch
     pkgs.powertop
     pkgs.hdparm
-    inputs.packaging-nixos-apps.packages.${pkgs.stdenv.hostPlatform.system}.rockbottom
+    inputs.packaging-nixos-apps.packages.${sys}.rockbottom
 
+    # Archive Tools
+    pkgs._7zz
+  ]
+  ++ lib.optionals (!config.my.packages.minimal) [
     # Nix & Linters
     pkgs.nixd
     pkgs.nixfmt
@@ -40,10 +47,6 @@
     pkgs.deadnix
     pkgs.nix-tree
 
-    # Archive Tools
-    pkgs._7zz
-  ]
-  ++ lib.optionals (!config.my.packages.minimal) [
     # Clipboard utilities
     pkgs.wl-clipboard
     pkgs.xclip

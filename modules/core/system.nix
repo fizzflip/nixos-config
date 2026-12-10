@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ config, lib, ... }: {
   # Modern stage-2 init and declarative filesystem overlay
   system = {
     nixos-init.enable = true;
@@ -20,11 +20,13 @@
 
   # Controlled system journal retention limits and write-rate limiting to conserve flash wear
   services.journald.settings.Journal = {
-    SystemMaxUse = lib.mkDefault "100M";
-    SystemMaxFileSize = lib.mkDefault "20M";
     RuntimeMaxUse = lib.mkDefault "50M";
     RateLimitIntervalSec = lib.mkDefault "30s";
     RateLimitBurst = lib.mkDefault 1000;
+  }
+  // lib.optionalAttrs (!config.my.hardware.rotationalHdd.enable) {
+    SystemMaxUse = lib.mkDefault "100M";
+    SystemMaxFileSize = lib.mkDefault "20M";
     MaxRetentionSec = lib.mkDefault "1month";
   };
 

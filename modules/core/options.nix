@@ -4,9 +4,6 @@
   pkgs,
   ...
 }:
-let
-  cfg = config.my;
-in
 {
   options.my = {
     user.name = lib.mkOption {
@@ -28,12 +25,8 @@ in
 
     user.hashedPasswordFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
-      default =
-        let
-          path = "/etc/nixos/passwords/${cfg.user.name}";
-        in
-        if builtins.pathExists path then path else null;
-      description = "Path to the user's hashed password file.";
+      default = null;
+      description = "Path to the user's hashed password file (not guarded by builtins.pathExists since pure flakes evaluate host paths as absent).";
     };
 
     user.extraGroups = lib.mkOption {
@@ -41,9 +34,6 @@ in
       default = [
         "networkmanager"
         "wheel"
-        "i2c"
-        "input"
-        "wireshark"
       ];
       description = "Extra groups for the primary user.";
     };

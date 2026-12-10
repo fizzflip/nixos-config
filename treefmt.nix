@@ -32,6 +32,7 @@
     "*.svg"
     "*.lock"
     "*.xml"
+    ".agents/**"
     ".omg/**"
   ];
 }

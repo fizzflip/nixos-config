@@ -45,6 +45,14 @@ in
 
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
+      {
+        assertions = [
+          {
+            assertion = !config.my.hardware.ivyBridgeGpu.enable;
+            message = "my.hardware.intelGpu and my.hardware.ivyBridgeGpu are mutually exclusive hardware profiles.";
+          }
+        ];
+      }
       (lib.optionalAttrs (options ? hardware.intelgpu) {
         hardware.intelgpu.driver = cfg.driver;
       })

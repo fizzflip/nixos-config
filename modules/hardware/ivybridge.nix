@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.my.hardware.ivyBridgeGpu;
+  isDesktop = config.my.desktop.environment != "none";
 in
 {
   options.my.hardware.ivyBridgeGpu = {
@@ -13,16 +14,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    hardware.cpu.intel.updateMicrocode = true;
-
     hardware.graphics = {
-      enable = true;
-      enable32Bit = true;
       extraPackages = [
         pkgs.intel-vaapi-driver
         pkgs.libvdpau-va-gl
       ];
-      extraPackages32 = [
+      extraPackages32 = lib.mkIf isDesktop [
         pkgs.pkgsi686Linux.intel-vaapi-driver
         pkgs.pkgsi686Linux.libvdpau-va-gl
       ];
@@ -30,8 +27,8 @@ in
 
     environment.sessionVariables = {
       LIBVA_DRIVER_NAME = "i965";
-      MESA_DISK_CACHE_SINGLE_FILE = "1";
-      MESA_DISK_CACHE_MAX_SIZE = "128MB";
+    }
+    // lib.optionalAttrs isDesktop {
       MESA_GL_THREAD = lib.mkForce "false";
     };
   };

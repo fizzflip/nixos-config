@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -11,21 +10,23 @@ in
   system.stateVersion = "25.05";
   networking.hostName = "preview";
 
-  # Dummy file systems and bootloader for evaluation (VM builder will override this)
+  # Dummy file system for evaluation (VM builder overrides mounts/bootloader)
   fileSystems."/" = {
     device = "/dev/disk/by-label/nixos";
     fsType = "ext4";
   };
-  boot.loader.grub.devices = [ "nodev" ];
 
-  # Use default kernel for VM
-  boot.kernelPackages = pkgs.linuxPackages;
-
-  # Enable graphics (Mesa drivers) - required for Wayland to start!
-  hardware.graphics.enable = true;
-  # Prevent Weston core dumps in the VM by forcing SDDM to use X11 instead of Wayland
+  # Use standard X11 SDDM greeter inside QEMU to avoid Weston core dumps
   services.xserver.enable = true;
-  services.displayManager.sddm.wayland.enable = lib.mkForce false;
+  services.displayManager.sddm.wayland.enable = false;
+
+  # Skip host eBPF/CPU schedulers inside QEMU VM and fit nix-daemon inside 4 GiB RAM
+  services.scx-loader.enable = false;
+  services.bpftune.enable = false;
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "2000M";
+    MemoryMax = "3000M";
+  };
 
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
@@ -47,9 +48,7 @@ in
       WLR_RENDERER = "pixman";
       LIBGL_ALWAYS_SOFTWARE = "1";
     };
-    users.users.${username} = {
-      hashedPasswordFile = lib.mkForce null;
-      password = "nixos";
-    };
+    my.user.hashedPasswordFile = lib.mkForce null;
+    users.users.${username}.password = "nixos";
   };
 }

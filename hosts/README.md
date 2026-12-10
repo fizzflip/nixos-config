@@ -8,7 +8,7 @@ Host definitions, hardware configurations, runtime specialisations, and deployme
 | :---------------------------------------- | :-------------------- | :----------------- | :------------------------------------------------------- |
 | **`nixosConfigurations.minimal`**         | Primary Workstation   | Niri + `dux-shell` | Intel Tiger Lake (Iris Xe), NVMe, Lanzaboote Secure Boot |
 | **`nixosConfigurations.fluid`**           | Workstation Alternate | KDE Plasma 6       | Same machine as `minimal`, running Plasma 6 Wayland      |
-| **`nixosConfigurations.machine`**         | Home Server           | Headless           | Intel Pentium G2020 (Ivy Bridge), ext4 on mechanical HDD |
+| **`nixosConfigurations.machine`**         | Home Server           | Headless           | Intel Pentium G2030 (Ivy Bridge), ext4 on mechanical HDD |
 | **`nixosConfigurations.machine-desktop`** | Auxiliary Desktop     | KDE Plasma 6       | Same server hardware with local display enabled          |
 | **`nixosConfigurations.preview`**         | Fast VM Test          | Niri               | Minimal QEMU guest for checking config changes           |
 | **`nixosConfigurations.preview-full`**    | Full VM Test          | Niri               | QEMU guest with the complete package suite               |
@@ -23,6 +23,7 @@ hosts/
 │   └── hardware-configuration.nix  # Btrfs subvolumes, swap, and hardware scan
 ├── machine/
 │   ├── configuration.nix          # Headless server services, HDD rules, and access
+│   ├── desktop.nix                # Auxiliary local KDE desktop drivers & tools
 │   └── hardware-configuration.nix  # Ext4 mounts, commit intervals, and legacy driver scan
 └── preview/
     └── configuration.nix          # Portable QEMU test target with dummy hardware
@@ -34,11 +35,12 @@ The laptop configuration defines three runtime specialisations. You can switch b
 
 ### Lab (`specialisation.lab`)
 
-For development workflows that would clutter the base daily driver:
+For development, virtualization, and printing workflows that would clutter the base daily driver:
 
-- **Podman**: Rootless container engine with local bridge networking.
-- **Waydroid**: Android runtime with hardware rendering.
+- **Podman**: Rootless container engine with Docker compatibility socket and Compose.
+- **Waydroid**: Android container runtime with hardware rendering (IDE/SDK live in `devshells/`).
 - **Libvirt / KVM**: Full hypervisor setup with QEMU, `virt-manager`, and software TPM 2.0 (`swtpm`).
+- **Printing & Scanning**: CUPS with HP plugin, SANE (`hpaio` + `sane-airscan`), Avahi discovery, and desktop GUIs.
 
 ### Windows (`specialisation.windows`)
 
@@ -46,7 +48,7 @@ Runs a Windows 11 guest directly off an NVMe block partition:
 
 - **Direct Partition Mapping**: Bypasses Btrfs CoW and file-backed virtual disks by passing the physical `/dev/disk/by-partlabel/win-vm-disk` partition into QEMU.
 - **Firmware**: OVMF UEFI with emulated TPM 2.0.
-- **Drivers & Client**: VirtIO guest storage/network drivers with a pre-configured FreeRDP connection script.
+- **Client & Setup**: Nested KVM, `virt-viewer`, `freerdp`, and user VM workspace setup.
 
 ### Gaming (`specialisation.gaming`)
 
@@ -54,8 +56,8 @@ Lowers latency and strips desktop background tasks:
 
 - **Kernel**: Switches to `linux-cachyos-bore-lto` built for `x86_64-v4`.
 - **Schedulers**: Disables `scx_loader` and `bpftune` to prevent BPF scheduler preemption against game threads. Autogrouping is set to 0.
-- **Stack**: Kryoto Desktop, Feral GameMode, Gamescope (integer scaling and framerate limits), and MangoHud overlay.
-- **Driver**: Switches the Intel GPU driver to `xe` for gaming performance.
+- **Stack**: Kryoto Desktop, Feral GameMode, and MangoHud overlay.
+- **Driver & Tuning**: Keeps the `i915` Intel GPU driver with `init_on_alloc=0` and switches NVMe scheduling to `none`.
 
 ## 4. Hardware Details
 
@@ -69,11 +71,11 @@ Lowers latency and strips desktop background tasks:
 
 ### Intel Ivy Bridge Pentium Desktop (`hosts/machine/`)
 
-- **GPU**: Intel HD Graphics 2500 (Gen 7) using `vaapiIntel` and Mesa Gallium.
+- **GPU**: Intel HD Graphics 2500 (Gen 7) using `intel-vaapi-driver` (`i965`) and Mesa Gallium (64-bit VA-API on headless server; 32-bit drivers added on `machine-desktop`).
 - **Mechanical HDD Lifespan Rules**:
   - **BFQ Scheduler**: Prevents random mechanical seeks from freezing interactive shells.
   - **No Head Parking**: Enforces `hdparm -B 254 -S 0` to stop aggressive drive spindown cycles.
-  - **Memory Limits**: Caps background writeback dirty memory at 50MB (`vm.dirty_background_bytes = 52428800`) to avoid periodic multi-second I/O stalls during large file writes.
+  - **Memory Limits**: Caps background writeback dirty memory at 64MiB (`vm.dirty_background_bytes = 67108864`) to avoid periodic multi-second I/O stalls during large file writes.
   - **zRAM Swap**: All paging stays in RAM to avoid swap thrashing on slow magnetic disks.
 
 ## 5. Operations
@@ -112,8 +114,15 @@ Lowers latency and strips desktop background tasks:
 #### Switch desktop environments
 
 ```bash
-sudo nixos-rebuild switch --flake .#minimal    # Niri (alias: rminimal)
-sudo nixos-rebuild switch --flake .#fluid      # KDE Plasma 6 (alias: rfluid)
+sudo nixos-rebuild boot --flake .#minimal    # Niri (abbr: rminimal)
+sudo nixos-rebuild boot --flake .#fluid      # KDE Plasma 6 (abbr: rfluid)
+```
+
+#### Development Shells (`devshells/`)
+
+```bash
+nix develop ./devshells#flutter           # Flutter, Android SDK, and OpenCode
+nix develop ./devshells#android-studio    # Android Studio, Android SDK, and OpenCode
 ```
 
 #### Switch specialisations live

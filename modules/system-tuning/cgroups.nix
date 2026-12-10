@@ -1,18 +1,38 @@
-_: {
+{
+  config,
+  lib,
+  ...
+}:
+let
+  env = config.my.desktop.environment;
+  isDesktop = env != "none";
+  hasAudio = isDesktop || config.my.services.sunshine.enable;
+  hasSsh = config.my.services.ssh.enable;
+
+  avoidDesktop =
+    {
+      niri = "niri|dux-shell|foot|Xwayland|";
+      kde = "kwin_wayland|plasmashell|konsole|Xwayland|";
+      gnome = "gnome-shell|kgx|Xwayland|";
+    }
+    .${env} or "";
+
+  avoidPatterns =
+    avoidDesktop
+    + lib.optionalString hasSsh "sshd|"
+    + lib.optionalString hasAudio "pipewire|wireplumber|"
+    + "systemd|dbus-daemon|dbus-broker|dbus-broker-launch";
+
+  preferPatterns =
+    if isDesktop then
+      "(^|/)(cc1plus|rustc|clang|ld\\.lld|ghc|cargo|nix-daemon|nix-build)$"
+    else
+      "(^|/)(nix-daemon|nix-build|cc1plus|rustc)$";
+in
+{
   systemd = {
     # Disable systemd-oomd on user slices to protect desktop sessions from abrupt terminations
     oomd.enable = false;
-
-    # Harden EarlyOOM daemon filesystem & capability boundaries
-    services.earlyoom.serviceConfig = {
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateNetwork = true;
-      CapabilityBoundingSet = [
-        "CAP_KILL"
-        "CAP_SYS_RESOURCE"
-      ];
-    };
 
     # Prevent shutdown hangs and service startup lag via structured Manager settings
     settings.Manager = {
@@ -23,17 +43,17 @@ _: {
     # Prioritize interactive user slices over background tasks
     slices = {
       user.sliceConfig = {
-        CPUWeight = 1000;
-        IOWeight = 1000;
+        CPUWeight = lib.mkDefault 1000;
+        IOWeight = lib.mkDefault 1000;
       };
       system.sliceConfig = {
-        CPUWeight = 100;
-        IOWeight = 100;
+        CPUWeight = lib.mkDefault 100;
+        IOWeight = lib.mkDefault 100;
       };
       background.sliceConfig = {
-        CPUWeight = 20;
-        IOWeight = 20;
-        CPUQuota = "350%";
+        CPUWeight = lib.mkDefault 20;
+        IOWeight = lib.mkDefault 20;
+        CPUQuota = lib.mkDefault "350%";
       };
     };
   };
@@ -41,16 +61,16 @@ _: {
   # EarlyOOM: Instant userspace OOM intervention targeting runaway compilers while shielding desktop & audio
   services.earlyoom = {
     enable = true;
-    enableNotifications = true;
+    enableNotifications = lib.mkDefault isDesktop;
     freeMemThreshold = 5;
     freeSwapThreshold = 10;
-    extraArgs = [
+    extraArgs = lib.mkDefault [
       "-r"
       "60"
       "--prefer"
-      "(^|/)(cc1plus|rustc|clang|ld\\.lld|ghc|cargo)$"
+      preferPatterns
       "--avoid"
-      "(^|/)(niri|foot|waybar|Xwayland|systemd|dbus-daemon|dbus-broker|dbus-broker-launch|pipewire|wireplumber)$"
+      "(^|/)(${avoidPatterns})$"
     ];
   };
 }

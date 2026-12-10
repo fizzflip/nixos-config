@@ -6,12 +6,13 @@
 }:
 let
   cfg = config.my.services.virtualisation;
+  userHome = config.users.users.${config.my.user.name}.home;
 in
 {
   options.my.services.virtualisation = {
     enable = lib.mkEnableOption "Libvirt/KVM virtualization stack with QEMU, virt-manager, and SWTPM";
     windows = {
-      enable = lib.mkEnableOption "Windows guest VM support (virtio-win ISO pool symlink, virt-viewer, nested KVM, MSR protection)";
+      enable = lib.mkEnableOption "Windows guest VM support (virt-viewer, nested KVM, raw disk udev rule, MSR protection)";
     };
   };
 
@@ -46,7 +47,7 @@ in
       "kvm"
     ];
 
-    # Windows guest VM support (virtio-win ISO pool symlink, virt-viewer, nested KVM, MSR protection)
+    # Windows guest VM support (virt-viewer, nested KVM, MSR protection)
     environment.systemPackages = lib.mkIf cfg.windows.enable [
       pkgs.virt-viewer
     ];
@@ -63,12 +64,10 @@ in
     '';
 
     systemd.tmpfiles.rules = lib.mkIf cfg.windows.enable [
-      "d /home/${config.my.user.name}/.vms 0700 ${config.my.user.name} users -"
-      "d /home/${config.my.user.name}/.vms/iso 0700 ${config.my.user.name} users -"
-      "d /home/${config.my.user.name}/.vms/xml 0700 ${config.my.user.name} users -"
-      "d /home/${config.my.user.name}/.vms/scripts 0700 ${config.my.user.name} users -"
-      # "L+ /home/${config.my.user.name}/.vms/iso/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
-      # "L+ /var/lib/libvirt/images/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
+      "d ${userHome}/.vms 0700 ${config.my.user.name} users -"
+      "d ${userHome}/.vms/iso 0700 ${config.my.user.name} users -"
+      "d ${userHome}/.vms/xml 0700 ${config.my.user.name} users -"
+      "d ${userHome}/.vms/scripts 0700 ${config.my.user.name} users -"
     ];
   };
 }

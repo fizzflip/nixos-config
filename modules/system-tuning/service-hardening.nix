@@ -54,39 +54,6 @@
       };
     };
 
-    # Man page database indexer hardening (Exposure 8.8 EXPOSED -> 2.1 OK)
-    mandb = lib.mkIf (config.documentation.man.cache.enable or false) {
-      serviceConfig = {
-        ProtectSystem = lib.mkForce "strict";
-        ProtectHome = true;
-        PrivateTmp = true;
-        PrivateDevices = true;
-        ProtectKernelTunables = true;
-        ProtectKernelModules = true;
-        ProtectKernelLogs = true;
-        ProtectControlGroups = true;
-        ProtectClock = true;
-        ProtectHostname = true;
-        LockPersonality = true;
-        MemoryDenyWriteExecute = true;
-        RestrictRealtime = true;
-        RestrictSUIDSGID = true;
-        RestrictNamespaces = true;
-        NoNewPrivileges = true;
-        CapabilityBoundingSet = "";
-        SystemCallArchitectures = "native";
-        SystemCallFilter = [
-          "@system-service"
-          "~@clock"
-          "~@debug"
-          "~@module"
-          "~@mount"
-          "~@reboot"
-          "~@swap"
-        ];
-      };
-    };
-
     # Wireless daemon hardening (Exposure 6.0 MEDIUM -> 5.4 MEDIUM)
     iwd = lib.mkIf (config.networking.wireless.iwd.enable or false) {
       serviceConfig = {
@@ -148,6 +115,32 @@
       NoNewPrivileges = true;
       RestrictRealtime = true;
       RestrictSUIDSGID = true;
+    };
+
+    # EarlyOOM userspace OOM daemon hardening
+    earlyoom = lib.mkIf (config.services.earlyoom.enable or false) {
+      serviceConfig = {
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateNetwork = true;
+        CapabilityBoundingSet = [
+          "CAP_KILL"
+          "CAP_SYS_RESOURCE"
+        ];
+      };
+    };
+
+    # Thermald thermal daemon hardening
+    thermald = lib.mkIf (config.services.thermald.enable or false) {
+      serviceConfig = {
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateNetwork = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        MemoryDenyWriteExecute = true;
+        NoNewPrivileges = true;
+      };
     };
 
     # RFKill state daemon hardening (Exposure 9.4 UNSAFE -> 2.6 OK)

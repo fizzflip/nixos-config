@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.my.security.secureboot;
+  isDesktop = config.my.desktop.environment != "none";
 in
 {
   options.my.security.secureboot = {
@@ -14,21 +15,21 @@ in
 
   config = {
     # Hardware security & Secure Boot key management tooling
-    environment.systemPackages = [
+    environment.systemPackages = lib.mkIf cfg.enable [
       pkgs.sbctl
       pkgs.tpm2-tools
     ];
 
     boot = {
-      # Standard GRUB bootloader configuration (active when Secure Boot and systemd-boot are not enabled)
+      # Standard GRUB bootloader configuration (active unless Secure Boot or host overrides)
       loader.grub = {
-        enable = lib.mkDefault (!cfg.enable && !config.boot.loader.systemd-boot.enable);
+        enable = lib.mkDefault (!cfg.enable);
         font = "${pkgs.catppuccin-grub}/font.pf2";
         devices = [ "nodev" ];
         theme = pkgs.catppuccin-grub;
         default = "saved";
         efiSupport = true;
-        useOSProber = true;
+        useOSProber = lib.mkDefault isDesktop;
         efiInstallAsRemovable = true;
         splashImage = null;
         configurationLimit = lib.mkDefault 3;
@@ -42,22 +43,20 @@ in
         configurationLimit = lib.mkDefault 3;
       };
 
-      initrd.systemd.emergencyAccess = true;
+      initrd.systemd.emergencyAccess = lib.mkDefault isDesktop;
       consoleLogLevel = 3;
       loader.timeout = 10;
     };
 
     boot.kernelParams = [
-      "quiet"
-      "splash"
-      "loglevel=3"
       "udev.log_priority=3"
       "rd.udev.log_level=3"
       "rd.systemd.show_status=auto"
-      "vt.global_cursor_default=0"
-
-      "8250.nr_uarts=0"
       "tpm_tis.interrupts=0"
+    ]
+    ++ lib.optionals (config.boot.plymouth.enable || isDesktop) [
+      "quiet"
+      "vt.global_cursor_default=0"
     ];
   };
 }

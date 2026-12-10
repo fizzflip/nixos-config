@@ -9,11 +9,7 @@ let
 in
 {
   options.my.services.podman = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Enable Podman container engine with Docker compatibility socket and compose.";
-    };
+    enable = lib.mkEnableOption "Podman container engine with Docker compatibility socket and compose";
   };
 
   config = lib.mkIf cfg.enable {

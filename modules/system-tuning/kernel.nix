@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -8,7 +9,7 @@
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
 
   # Oracle bpftune: eBPF-driven autonomous auto-tuning of socket buffers, backlog queues, and TCP congestion
-  services.bpftune.enable = true;
+  services.bpftune.enable = lib.mkDefault true;
 
   services.scx-loader = {
     enable = lib.mkDefault true;
@@ -56,22 +57,22 @@
     };
   };
 
-  # Kernel Parameters: reduce wakeups, audit overhead, enable PCIe ASPM powersave, THP madvise, PSI tracking, USB autosuspend, and memory sanitization
+  # Kernel Parameters: reduce wakeups, audit overhead, THP madvise, PSI tracking, and memory sanitization
   boot.kernelParams = [
     "audit=0"
     "nmi_watchdog=0"
-    "pcie_aspm=force"
-    "pcie_aspm.policy=powersave"
     "transparent_hugepage=madvise"
     "psi=1"
-    "usbcore.autosuspend=2"
     "split_lock_mitigate=0"
     "nowatchdog"
     "rcutree.enable_rcu_lazy=1"
 
-    # Kernel Self-Protection (KSPP): Zero heap/page allocations & shuffle free list against heap spray exploits
-    "init_on_alloc=1"
+    # Kernel Self-Protection (KSPP): shuffle free list against heap spray exploits
     "page_alloc.shuffle=1"
+  ]
+  ++ lib.optionals (!config.my.packages.gaming.enable) [
+    # Zero heap/page allocations in non-gaming profiles
+    "init_on_alloc=1"
   ];
 
   # Blacklist obsolete network protocols and legacy unmaintained filesystems prone to local privilege escalation
@@ -128,7 +129,7 @@
     "vm.page_lock_unfairness" = 1;
 
     # Scheduler Autogrouping (Prioritizes interactive desktop sessions over batch jobs)
-    "kernel.sched_autogroup_enabled" = 1;
+    "kernel.sched_autogroup_enabled" = lib.mkDefault 1;
 
     # TCP BBR Congestion Control & Network Optimizations
     "net.core.default_qdisc" = "fq";

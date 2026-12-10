@@ -13,18 +13,28 @@
   services = {
     # Dynamic, hardware-aware I/O scheduler rules
     udev.extraRules = ''
-      # NVMe SSDs: Kyber enforces read latency targets (<2ms) to prevent Wayland/audio starvation during builds
-      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="kyber"
-      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/iosched/read_lat_nsec}="2000000"
-      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/iosched/write_lat_nsec}="10000000"
-
       # SATA SSDs: use lightweight mq-deadline
       ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
 
       # HDDs / Mechanical: use BFQ for fair queuing and VM I/O isolation
       ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
-
-      # Enable Runtime PM for SCSI/ATA block devices
+    ''
+    + (
+      if config.my.packages.gaming.enable then
+        ''
+          # NVMe SSDs: hardware multi-queue (none) during gaming for zero-latency asset streaming
+          ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="none"
+        ''
+      else
+        ''
+          # NVMe SSDs: Kyber enforces read latency targets (<2ms) to prevent Wayland/audio starvation during builds
+          ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="kyber"
+          ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/iosched/read_lat_nsec}="2000000"
+          ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/iosched/write_lat_nsec}="10000000"
+        ''
+    )
+    + lib.optionalString (!config.my.hardware.rotationalHdd.enable) ''
+      # Enable Runtime PM for non-rotational SCSI/ATA block devices
       ACTION=="add", SUBSYSTEM=="scsi", ENV{DEVTYPE}=="scsi_device", ATTR{power/control}="auto"
     '';
 

@@ -31,35 +31,37 @@ let
           --set DO_NOT_TRACK "1"
       '';
 in
-lib.mkIf (!config.my.packages.minimal) {
-  environment.systemPackages = [
-    pkgs.uv
-    pkgs.gh
-    pkgs.git
-    pkgs.bun
-    pkgs.yarn
-    pkgs.pnpm
-    pkgs.nodejs
-    pkgs.python3
-    pkgs.zed-editor
-    antigravityCliHardened
+{
+  config = lib.mkIf (config.my.desktop.environment != "none" && !config.my.packages.minimal) {
+    environment.systemPackages = [
+      pkgs.uv
+      pkgs.gh
+      pkgs.git
+      pkgs.bun
+      pkgs.yarn
+      pkgs.pnpm
+      pkgs.nodejs
+      pkgs.python3
+      pkgs.zed-editor
+      antigravityCliHardened
 
-    # Typst
-    pkgs.typst
-    pkgs.typstyle
-    pkgs.typst-live
-  ];
+      # Typst
+      pkgs.typst
+      pkgs.typstyle
+      pkgs.typst-live
+    ];
 
-  # Machine-wide organization policy locking off telemetry and snippet tracking at the backend engine level
-  environment.etc."antigravity/admin_settings.json".text = builtins.toJSON {
-    telemetryEnabled = false;
-    userDataCollectionForceDisabled = true;
-    disableCodeSnippetTelemetry = true;
+    # Machine-wide organization policy locking off telemetry and snippet tracking at the backend engine level
+    environment.etc."antigravity/admin_settings.json".text = builtins.toJSON {
+      telemetryEnabled = false;
+      userDataCollectionForceDisabled = true;
+      disableCodeSnippetTelemetry = true;
+    };
+
+    # Block Google Clearcut telemetry endpoints system-wide (Defense-in-depth)
+    networking.hosts."127.0.0.1" = [
+      "play.googleapis.com"
+      "autopush-cloudcode-pa.sandbox.googleapis.com"
+    ];
   };
-
-  # Block Google Clearcut telemetry endpoints system-wide (Defense-in-depth)
-  networking.hosts."127.0.0.1" = [
-    "play.googleapis.com"
-    "autopush-cloudcode-pa.sandbox.googleapis.com"
-  ];
 }

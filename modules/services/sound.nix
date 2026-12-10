@@ -30,7 +30,7 @@
           ];
         };
       }
-      // lib.optionalAttrs (!config.hardware.bluetooth.enable) {
+      // lib.optionalAttrs (!config.my.services.bluetooth.enable) {
         "10-disable-bluetooth" = {
           "wireplumber.profiles" = {
             "main" = {

@@ -26,6 +26,5 @@ _: {
   # Declaratively configure Multi-Gen LRU: 1000ms minimum time-to-live prevents UI thrash lockups
   systemd.tmpfiles.rules = [
     "w /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000"
-    "w /sys/kernel/mm/lru_gen/enabled - - - - 7"
   ];
 }

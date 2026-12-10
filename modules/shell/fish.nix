@@ -63,19 +63,22 @@ in
       # Editor shortcut
       edit = "sudo -e";
 
-      # System upgrade & profile-aware rebuild
-      rfluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace";
-      rminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace";
-
-      ufluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace --upgrade";
-      uminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace --upgrade";
-
       # Developer convenience helpers
       nconf = "cd ${cfgPath}";
       nclean = "nh clean all";
       nlog = "git log --oneline -n 10";
       nfmt = "nix fmt";
       ncheck = "nix flake check";
+    }
+    // lib.optionalAttrs (config.networking.hostName == "laptop") {
+      rfluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace";
+      rminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace";
+      ufluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace --upgrade";
+      uminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace --upgrade";
+    }
+    // lib.optionalAttrs (config.networking.hostName == "machine") {
+      rmachine = "sudo nixos-rebuild boot --flake ${cfgPath}#machine --verbose --show-trace";
+      umachine = "sudo nixos-rebuild boot --flake ${cfgPath}#machine --verbose --show-trace --upgrade";
     };
   };
 

@@ -32,26 +32,13 @@
         config.my.user.name
       ];
       substituters = [
-        "https://cache.nixos.org?priority=10"
-        "https://cache.lantian.pub/lantian?priority=20"
-        "https://nixpkgs-unfree.cachix.org?priority=30"
-      ];
-      trusted-substituters = [
-        "https://cache.nixos.org"
-        "https://cache.lantian.pub/lantian"
-        "https://nixpkgs-unfree.cachix.org"
+        # Queried after upstream cache.nixos.org (default priority 40)
+        "https://cache.lantian.pub/lantian?priority=50"
+        "https://nixpkgs-unfree.cachix.org?priority=60"
       ];
       trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
-        # "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        # "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
-        # "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
-        # "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-        # "nixpkgs-wayland.cachix.org-1:3lwxaILxMRkVhehr5StQprHdEo4IrE8sRho9R9HOLYA="
-        # "chaotic-nyx.cachix.org-1:HfnXSw4pj95iI/n17rIDy40agHj12WfF+Gqk6SonIT8="
-        # "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
       ];
 
       # Store optimization & pure flake registry policy
@@ -95,19 +82,14 @@
   };
 
   # Cage nix-daemon into background slice with memory ceilings to protect desktop responsiveness.
-  # Builds execute in /tmp (tmpfs) to eliminate NVMe wear, falling back to /var/tmp for massive builds.
+  # Builds execute in /tmp (tmpfs) to eliminate NVMe wear; hosts may lower limits if RAM-constrained.
   systemd.services.nix-daemon = {
     environment.TMPDIR = "/tmp";
     serviceConfig = {
       Slice = "background.slice";
       Nice = 19;
-      MemoryHigh = "5500M";
-      MemoryMax = "7000M";
+      MemoryHigh = lib.mkDefault "5500M";
+      MemoryMax = lib.mkDefault "7000M";
     };
   };
-
-  # Automatic creation and aging of the build scratch fallback directory in /var/tmp
-  systemd.tmpfiles.rules = [
-    "d /var/tmp/nix-daemon 1777 root root 2d"
-  ];
 }

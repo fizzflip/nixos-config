@@ -5,6 +5,7 @@
 }:
 let
   cfg = config.my.services.ssh;
+  userHome = config.users.users.${config.my.user.name}.home;
 in
 {
   options.my.services.ssh = {
@@ -27,13 +28,13 @@ in
       Host machine machine.local
         HostName machine.local
         User ${config.my.user.name}
-        IdentityFile /home/${config.my.user.name}/.ssh/id_ed25519
+        IdentityFile ${userHome}/.ssh/id_ed25519
         StrictHostKeyChecking accept-new
 
       Host laptop laptop.local
         HostName laptop.local
         User ${config.my.user.name}
-        IdentityFile /home/${config.my.user.name}/.ssh/id_ed25519
+        IdentityFile ${userHome}/.ssh/id_ed25519
         StrictHostKeyChecking accept-new
     '';
   };

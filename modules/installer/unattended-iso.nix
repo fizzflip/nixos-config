@@ -189,31 +189,29 @@
       mount /dev/disk/by-label/BOOT /mnt/boot 2>/dev/null || mount "$BOOT_PART" /mnt/boot
 
       echo "--> 5. Deploying configuration repository from ISO..."
-      mkdir -p /mnt/etc/nixos
+      mkdir -p /mnt/etc/nixos /mnt/home/mrbot/.nixos-config
       cp -a /etc/nixos-installer-config/. /mnt/etc/nixos/
-      mkdir -p /mnt/home/mrbot/nixos-config
-      cp -a /etc/nixos-installer-config/. /mnt/home/mrbot/nixos-config/
+      cp -a /etc/nixos-installer-config/. /mnt/home/mrbot/.nixos-config/
 
       # Ensure copied configurations are user-writable
-      chmod -R u+w /mnt/etc/nixos /mnt/home/mrbot/nixos-config 2>/dev/null || true
+      chmod -R u+w /mnt/etc/nixos /mnt/home/mrbot/.nixos-config 2>/dev/null || true
 
-      # Initialize local git repository for mrbot
-      if [ -d /mnt/home/mrbot/nixos-config ]; then
-        echo "--> Initializing git repository for mrbot..."
-        git -C /mnt/home/mrbot/nixos-config init -b main 2>/dev/null || true
-        git -C /mnt/home/mrbot/nixos-config config user.name "mrbot" 2>/dev/null || true
-        git -C /mnt/home/mrbot/nixos-config config user.email "mrbot@localhost" 2>/dev/null || true
-        git -C /mnt/home/mrbot/nixos-config add . 2>/dev/null || true
-        git -C /mnt/home/mrbot/nixos-config commit -m "chore: initial nixos configuration" 2>/dev/null || true
-        chown -R 1000:100 /mnt/home/mrbot/nixos-config 2>/dev/null || true
-      fi
+      # Initialize local git repository for mrbot matching my.configPath (~/.nixos-config)
+      echo "--> Initializing git repository for mrbot..."
+      git -C /mnt/home/mrbot/.nixos-config init -b main 2>/dev/null || true
+      git -C /mnt/home/mrbot/.nixos-config config user.name "mrbot" 2>/dev/null || true
+      git -C /mnt/home/mrbot/.nixos-config config user.email "mrbot@localhost" 2>/dev/null || true
+      git -C /mnt/home/mrbot/.nixos-config add . 2>/dev/null || true
+      git -C /mnt/home/mrbot/.nixos-config commit -m "chore: initial nixos configuration" 2>/dev/null || true
 
       echo "--> 6. Executing nixos-install (headless profile)..."
+      # Note: ensure /mnt/etc/nixos defines SSH authorizedKeys or hashedPasswordFile before headless remote login
       nixos-install --no-root-password --flake /mnt/etc/nixos#machine
 
       echo "--> 7. Finalizing ownership and permissions..."
-      if [ -d /mnt/home/mrbot/nixos-config ]; then
-        chown -R 1000:100 /mnt/home/mrbot/nixos-config 2>/dev/null || true
+      if [ -d /mnt/home/mrbot/.nixos-config ]; then
+        mrbot_ids=$(awk -F: '$1 == "mrbot" { print $3 ":" $4 }' /mnt/etc/passwd 2>/dev/null || true)
+        chown -R "''${mrbot_ids:-1000:100}" /mnt/home/mrbot/.nixos-config 2>/dev/null || true
       fi
 
       echo "--> 8. Synchronizing disks and unmounting..."

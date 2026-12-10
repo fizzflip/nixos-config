@@ -10,15 +10,11 @@
 
   networking.hostName = "machine";
 
-  # Disable scx schedulers, and plymouth for headless server
+  # Disable scx schedulers on legacy server and plymouth when headless
   services.scx-loader.enable = false;
-  boot.plymouth.enable = false;
+  boot.plymouth.enable = lib.mkIf (config.my.desktop.environment == "none") false;
 
   # Headless daemon deactivations (desktop variant keeps them)
-  security.rtkit.enable = lib.mkIf (
-    config.my.desktop.environment == "none" && !config.my.services.sunshine.enable
-  ) false;
-  my.services.secrets.enable = lib.mkIf (config.my.desktop.environment == "none") false;
   xdg.portal.enable = lib.mkIf (config.my.desktop.environment == "none") false;
 
   # Headless disk & documentation daemon optimizations
@@ -37,7 +33,7 @@
   systemd.enableEmergencyMode = false;
 
   # Minimal package set (no heavy GUI IDEs, ArtCraft, etc.)
-  my.packages.minimal = true;
+  my.packages.minimal = lib.mkDefault true;
 
   # Hardware acceleration & rotational HDD protection
   my.hardware.ivyBridgeGpu.enable = true;
@@ -58,20 +54,7 @@
     recommend.throughput-performance = { };
   };
 
-  # NetworkManager with fast iwd backend, nftables, and TCP BBR
-  networking.networkmanager = {
-    enable = true;
-    wifi.backend = "iwd";
-  };
-  networking.wireless.iwd.enable = true;
-  systemd.services.NetworkManager-wait-online.enable = false;
-  networking.nftables.enable = true;
-
   boot.kernelParams = [
-    "audit=0"
-    "nowatchdog"
-    "nmi_watchdog=0"
-    "rcutree.enable_rcu_lazy=1"
     "panic=1"
     "boot.panic_on_fail"
   ];
@@ -79,64 +62,28 @@
     "floppy"
     "pcspkr"
     "snd_pcsp"
-    "firewire_core"
-    "firewire_ohci"
   ];
 
   # Remote access: OpenSSH daemon & client config
   my.services.ssh.enable = true;
 
-  # Passwordless sudo for wheel group on headless server (enables unattended remote deployments)
-  security.sudo.wheelNeedsPassword = false;
+  # Passwordless sudo-rs for wheel group on headless server (enables unattended remote deployments)
   security.sudo-rs.wheelNeedsPassword = false;
 
-  # Distributed build offloading to laptop (faster Tiger Lake CPU)
-  nix.distributedBuilds = true;
-  nix.settings.builders-use-substitutes = false;
-  nix.buildMachines = [
-    {
-      hostName = "laptop.local";
-      protocol = "ssh-ng";
-      system = "x86_64-linux";
-      maxJobs = 1;
-      speedFactor = 3;
-      supportedFeatures = [
-        "nixos-test"
-        "benchmark"
-        "big-parallel"
-        "kvm"
-      ];
-      sshUser = config.my.user.name;
-      sshKey = "/home/${config.my.user.name}/.ssh/id_ed25519";
-    }
-  ];
-
-  # EarlyOOM userspace process prioritization for headless/desktop dual-role
-  services.earlyoom.extraArgs = [
-    "--avoid"
-    "^(kwin|plasma|Xwayland|pipewire|wireplumber|sshd|systemd)$"
-    "--prefer"
-    "^(nix-daemon|nix-build|cc1plus|rustc|Web Content|firefox|chromium)$"
-  ];
-
-  # Resource distribution slices & nix-daemon caging
-  systemd.slices."user.slice".sliceConfig = {
+  # Resource distribution slices & Nix daemon limits for 2-core / 2-thread Pentium
+  systemd.slices.user.sliceConfig = {
     CPUWeight = 500;
     IOWeight = 500;
   };
-  systemd.slices."background.slice".sliceConfig = {
+  systemd.slices.background.sliceConfig = {
     CPUWeight = 20;
     IOWeight = 10;
+    CPUQuota = "150%";
   };
-  nix = {
-    settings = {
-      max-jobs = lib.mkForce 1;
-      cores = lib.mkForce 1;
-      auto-optimise-store = false;
-    };
-    daemonCPUSchedPolicy = "batch";
+  nix.settings = {
+    max-jobs = 1;
+    cores = 1;
   };
-  systemd.services.nix-daemon.serviceConfig.Slice = "background.slice";
 
   system.stateVersion = "24.11";
 }

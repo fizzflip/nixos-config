@@ -5,19 +5,24 @@
   pkgs,
   ...
 }:
-lib.mkIf (!config.my.packages.minimal) {
-  environment.systemPackages = [
-    # Browsers
-    pkgs.mullvad-browser
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+let
+  sys = pkgs.stdenv.hostPlatform.system;
+in
+{
+  config = lib.mkIf (config.my.desktop.environment != "none" && !config.my.packages.minimal) {
+    environment.systemPackages = [
+      # Browsers
+      pkgs.mullvad-browser
+      inputs.helium.packages.${sys}.default
 
-    # Email
-    pkgs.thunderbird
+      # Email
+      pkgs.thunderbird
 
-    # Torrent
-    pkgs.qbittorrent-enhanced
+      # Torrent
+      pkgs.qbittorrent-enhanced
 
-    # Local Sharing
-    pkgs.localsend
-  ];
+      # Local Sharing
+      pkgs.localsend
+    ];
+  };
 }

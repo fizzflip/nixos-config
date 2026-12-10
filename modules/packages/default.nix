@@ -14,8 +14,8 @@
     artcraft = {
       enable = lib.mkOption {
         type = lib.types.bool;
-        default = !config.my.packages.minimal;
-        description = "Enable the ArtCraft applications (PdfCraft, WordCraft, DeckCraft, GridCraft, VectorCraft, PhotoCraft) from nixpkgs.";
+        default = config.my.desktop.environment != "none" && !config.my.packages.minimal;
+        description = "Enable the ArtCraft applications (PdfCraft, WordCraft, DeckCraft, GridCraft, PhotoCraft) from nixpkgs.";
       };
     };
   };

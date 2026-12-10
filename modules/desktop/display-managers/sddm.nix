@@ -7,6 +7,11 @@
 }:
 let
   env = config.my.desktop.environment;
+  preferredSession = if env == "kde" then "plasma" else "niri";
+  cursorTheme = "Bibata-Modern-Classic";
+  cursorSize = 24;
+  hasNini = config.my.users.nini.enable;
+  bibataCursors = import ../components/bibata-cursors.nix pkgs;
 in
 {
   imports = [ inputs.silentSDDM.nixosModules.default ];
@@ -19,18 +24,18 @@ in
           always-active = "true";
         };
         "User.${config.my.user.name}" = {
-          preferred-session = if config.my.desktop.environment == "kde" then "plasma" else "niri";
+          preferred-session = preferredSession;
         };
       }
-      // lib.optionalAttrs config.my.users.nini.enable {
+      // lib.optionalAttrs hasNini {
         "User.nini" = {
-          preferred-session = if config.my.desktop.environment == "kde" then "plasma" else "niri";
+          preferred-session = preferredSession;
         };
       };
       profileIcons = {
         ${config.my.user.name} = ./avatars/mrbot.svg;
       }
-      // lib.optionalAttrs (builtins.hasAttr "nini" config.users.users) {
+      // lib.optionalAttrs hasNini {
         nini = ./avatars/nini.svg;
       };
     };
@@ -38,8 +43,8 @@ in
     systemd.services.display-manager = {
       environment = {
         XCURSOR_PATH = "/run/current-system/sw/share/icons";
-        XCURSOR_THEME = "Bibata-Modern-Classic";
-        XCURSOR_SIZE = "24";
+        XCURSOR_THEME = cursorTheme;
+        XCURSOR_SIZE = toString cursorSize;
         XDG_DATA_DIRS = "/run/current-system/sw/share";
       };
       serviceConfig = {
@@ -49,16 +54,16 @@ in
     };
 
     services.displayManager.sddm = {
-      wayland.enable = lib.mkOverride 90 true;
+      wayland.enable = lib.mkDefault true;
       wayland.compositor = "kwin";
-      extraPackages = [ (import ../components/bibata-cursors.nix pkgs) ];
+      extraPackages = [ bibataCursors ];
       settings = {
         General = {
-          GreeterEnvironment = lib.mkForce "QML2_IMPORT_PATH=${config.programs.silentSDDM.package'}/share/sddm/themes/silent/components/,QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_PATH=/run/current-system/sw/share/icons,XCURSOR_THEME=Bibata-Modern-Classic,XCURSOR_SIZE=24";
+          GreeterEnvironment = lib.mkForce "QML2_IMPORT_PATH=${config.programs.silentSDDM.package'}/share/sddm/themes/silent/components/,QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_PATH=/run/current-system/sw/share/icons,XCURSOR_THEME=${cursorTheme},XCURSOR_SIZE=${toString cursorSize}";
         };
         Theme = {
-          CursorTheme = "Bibata-Modern-Classic";
-          CursorSize = 24;
+          CursorTheme = cursorTheme;
+          CursorSize = cursorSize;
         };
       };
     };
