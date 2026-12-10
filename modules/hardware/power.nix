@@ -47,12 +47,13 @@ in
     ];
 
     # Red Hat / Fedora power management & hardware tuning (A/B benchmark winner:
-    # dynamic_balanced + 82C thermald holds 82.2C avg / 88.0C peak @ 3299 MHz, 2110 RPM, +0 throttles
-    # vs static_cool_no_tuned at 73.9C avg @ 2992 MHz, 3034 RPM; powersave drops to 62.0C @ 1441 MHz)
+    # dynamic_tuning=true + 82C thermald holds 80.6C avg / 95.0C peak @ 3210 MHz, +0 throttles, 2.97W idle
+    # vs dynamic_tuning=false at 82.9C avg / 99.0C peak, +156 throttles, 3.75W idle)
     services.tuned = {
       enable = true;
       ppdSupport = true; # Emulates power-profiles-daemon D-Bus API for KDE/GNOME
       settings = {
+        dynamic_tuning = true; # Poll CPU/disk/net every 10s to tune dynamically
         # Do not reapply sysctls on profile switches to avoid clobbering bpftune
         reapply_sysctl = false;
       };
