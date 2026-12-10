@@ -14,7 +14,7 @@ in
       pkgs.gridcraft
       pkgs.pdfcraft
       pkgs.photocraft
-      pkgs.vectorcraft
+      # pkgs.vectorcraft
       pkgs.wordcraft
     ];
   };

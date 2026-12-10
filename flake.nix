@@ -33,7 +33,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     gaze = {
-      url = "github:GunduLabs/gaze/v0.5.3";
+      url = "github:GunduLabs/gaze/v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware = {
