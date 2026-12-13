@@ -129,6 +129,7 @@ Primary user switches declared in `modules/core/options.nix` and subsystem modul
 | `my.services.gaze.enable`                   | `bool`    | `false`                          | Gaze biometric facial authentication daemon and GUI.               |
 | `my.services.spectranet.enable`             | `bool`    | `false`                          | spectraNET eBPF network monitor (`daemon`, `interval`, `metricsAddress`).|
 | `my.services.printing.enable`               | `bool`    | `false`                          | CUPS print daemon, SANE scanning, Avahi discovery, and GUIs.       |
+| `my.services.flatpaks.enable`               | `bool`    | `false`                          | Declarative Flatpak application and runtime management.            |
 | `my.services.dedup.enable`                  | `bool`    | `false`                          | Scheduled Btrfs extent deduplication via `duperemove`.             |
 | `my.services.android.enable`                | `bool`    | `false`                          | Waydroid container runtime (devshells in `devshells/flake.nix`).   |
 | `my.services.virtualisation.enable`         | `bool`    | `false`                          | Libvirt/KVM virtualization stack with QEMU and SWTPM.              |
