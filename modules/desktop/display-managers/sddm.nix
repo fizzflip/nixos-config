@@ -40,6 +40,7 @@ in
       };
     };
 
+    # Propagate Bibata cursor settings to kwin_wayland (GreeterEnvironment only applies to sddm-greeter-qt6)
     systemd.services.display-manager = {
       environment = {
         XCURSOR_PATH = "/run/current-system/sw/share/icons";
@@ -47,18 +48,15 @@ in
         XCURSOR_SIZE = toString cursorSize;
         XDG_DATA_DIRS = "/run/current-system/sw/share";
       };
-      serviceConfig = {
-        SyslogLevel = "info";
-        LogLevelMax = "notice";
-      };
     };
 
     services.displayManager.sddm = {
-      wayland.enable = lib.mkDefault true;
-      wayland.compositor = "kwin";
+      # SilentSDDM v1.5.1+ defaults wayland.enable = !config.services.xserver.enable and compositor = "kwin"
       extraPackages = [ bibataCursors ];
       settings = {
         General = {
+          # Override SilentSDDM's GreeterEnvironment so QT_WAYLAND_SHELL_INTEGRATION=layer-shell is preserved
+          # and deprecated client-side QT_IM_MODULE=qtvirtualkeyboard stays omitted for KWin Wayland.
           GreeterEnvironment = lib.mkForce "QML2_IMPORT_PATH=${config.programs.silentSDDM.package'}/share/sddm/themes/silent/components/,QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_PATH=/run/current-system/sw/share/icons,XCURSOR_THEME=${cursorTheme},XCURSOR_SIZE=${toString cursorSize}";
         };
         Theme = {

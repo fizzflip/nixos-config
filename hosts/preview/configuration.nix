@@ -16,9 +16,8 @@ in
     fsType = "ext4";
   };
 
-  # Use standard X11 SDDM greeter inside QEMU to avoid Weston core dumps
+  # Use X11 SDDM greeter inside QEMU (SilentSDDM sets wayland.enable = !services.xserver.enable)
   services.xserver.enable = true;
-  services.displayManager.sddm.wayland.enable = false;
 
   # Skip host eBPF/CPU schedulers inside QEMU VM and fit nix-daemon inside 4 GiB RAM
   services.scx-loader.enable = false;
