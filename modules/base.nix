@@ -28,9 +28,9 @@
 
     # External flake modules
     inputs.chaotic.nixosModules.default
-    inputs.gaze.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.nix-flatpak.nixosModules.nix-flatpak
+    inputs.packaging-nixos-apps.nixosModules.gaze
     inputs.packaging-nixos-apps.nixosModules.spectranet
   ];
   environment.sessionVariables = lib.mkIf (config.my.desktop.environment != "none") {
