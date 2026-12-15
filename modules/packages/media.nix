@@ -12,8 +12,8 @@ in
   config = lib.mkIf (config.my.desktop.environment != "none" && !config.my.packages.minimal) {
     environment.systemPackages = [
       # Video/Audio
-      inputs.chaotic.packages.${sys}.mpv-vapoursynth
-      inputs.chaotic.packages.${sys}.yt-dlp_git
+      pkgs.mpv
+      pkgs.yt-dlp
       pkgs.ffmpeg
 
       # Reading/Note-taking

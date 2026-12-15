@@ -75,7 +75,7 @@ modules/
   - `cache.nixos.org` (primary upstream Hydra via nixpkgs defaults)
   - `cache.lantian.pub/lantian` (CachyOS LTO `x86_64-v4` and BORE kernels)
   - `nixpkgs-unfree.cachix.org` (pre-built unfree software omitted by Hydra)
-  - `nyx-cache.chaotic.cx` (declared in `flake.nix` and `chaotic` module for `niri_git`, `mesa_git`, `mangohud_git`, `yt-dlp_git`, `mpv-vapoursynth`)
+  - `nyx-cache.chaotic.cx` (declared in `flake.nix` and `chaotic` module for `niri_git`, `mesa_git`, `mangohud_git`)
   - Standalone `devshells/flake.nix` additionally enables `nix-community.cachix.org` and `cache.numtide.com` (`opencode`).
 - **Fast-Failing Resilience**: Configured with a 5-second connection timeout (`connect-timeout = 5`) and 10-second stall limit to prevent build delays during external cache network jitter.
 
@@ -90,7 +90,7 @@ modules/
 - **Fish Shell**: Two-line `starship` prompt with terminal palette integration. Custom abbreviations (`shellAbbrs`): global (`ll`, `la`, `lt`, `edit`, `nconf`, `nclean`, `nlog`, `nfmt`, `ncheck`), laptop (`rfluid`, `rminimal`, `ufluid`, `uminimal`), and server (`rmachine`, `umachine`).
 - **System Monitoring**: Rockbottom (`rb` anomaly analyzer), `btop`, `htop`, `fastfetch`, and `powertop`.
 - **Network Telemetry**: spectraNET eBPF real-time monitor (`snetd`) tracking per-socket traffic and IP reputation, paired with `snet` CLI and GUI.
-- **Desktop Applications**: ArtCraft suite (PdfCraft, WordCraft, DeckCraft, GridCraft, PhotoCraft), Zed, `antigravity-cli` (`agy`), Helium Browser, Mullvad Browser, Bitchord, OpenTubeX, `mpv-vapoursynth`, and Foliate.
+- **Desktop Applications**: ArtCraft suite (PdfCraft, WordCraft, DeckCraft, GridCraft, PhotoCraft), Zed, `antigravity-cli` (`agy`), Helium Browser, Mullvad Browser, Bitchord, OpenTubeX, `mpv`, and Foliate.
 
 ## 3. Options Reference
 

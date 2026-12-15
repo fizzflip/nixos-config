@@ -35,7 +35,7 @@ in
         pkgs.curl
         pkgs.systemd
         pkgs.libglvnd
-        pkgs.mesa
+        config.hardware.graphics.package
         pkgs.vulkanPackages_latest.vulkan-loader
         pkgs.wayland
         pkgs.wayland-protocols
