@@ -14,7 +14,7 @@ Machine profiles and deployment targets.
 - **`machine`**: Ivy Bridge Pentium G2030 server with ext4 and rotational HDD wear protections.
 - **`preview`**: Local QEMU VM targets (`preview`, `preview-full`) for testing changes before hardware rebuilds.
 - **`installer`**: Generates a bootable unattended installation ISO (`installer-iso`).
-- **Specialisations**: On-the-fly switching for `lab` (VMs/Waydroid), `windows` (direct NVMe passthrough), and `gaming` (CachyOS BORE kernel).
+- **Specialisations**: `lab` (VMs/Waydroid), `windows` (direct NVMe passthrough), `gaming` (CachyOS BORE kernel on `i915`), and `gaming-xe` (CachyOS BORE kernel on `xe`).
 
 </td>
 

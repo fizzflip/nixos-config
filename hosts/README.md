@@ -31,7 +31,7 @@ hosts/
 
 ## 3. Workstation Specialisations (`laptop`)
 
-The laptop configuration defines three runtime specialisations. You can switch between them on the running system without a reboot:
+The laptop configuration defines four specialisations (`lab` and `windows` can be switched live without a reboot; `gaming` and `gaming-xe` should be selected at boot to switch kernels and DRM drivers):
 
 ### Lab (`specialisation.lab`)
 
@@ -58,6 +58,10 @@ Lowers latency and strips desktop background tasks:
 - **Schedulers**: Disables `scx_loader` and `bpftune` to prevent BPF scheduler preemption against game threads. Autogrouping is set to 0.
 - **Stack**: Kryoto Desktop, Feral GameMode, and MangoHud overlay.
 - **Driver & Tuning**: Keeps the `i915` Intel GPU driver with `init_on_alloc=0` and switches NVMe scheduling to `none`.
+
+### Gaming Xe (`specialisation.gaming-xe`)
+
+Inherits the `specialisation.gaming` CachyOS stack and tuning, and overrides `my.hardware.intelGpu.driver = "xe"` to bind the Intel `xe` DRM kernel module (`i915.force_probe=!9a78`, `xe.force_probe=9a78`, `xe` initrd KMS) instead of `i915`. Requires booting its bootloader entry.
 
 ## 4. Hardware Details
 
@@ -128,10 +132,11 @@ nix develop ./devshells#android-studio    # Android Studio, Android SDK, and Ope
 #### Switch specialisations live
 
 ```bash
-# Activate specialisations without rebooting
+# Activate runtime specialisations without rebooting
 sudo /run/current-system/specialisation/lab/bin/switch
 sudo /run/current-system/specialisation/windows/bin/switch
-sudo /run/current-system/specialisation/gaming/bin/switch
+
+# For kernel/GPU specialisations (gaming, gaming-xe), reboot and pick the entry in systemd-boot
 
 # Return to base system
 sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch

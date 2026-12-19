@@ -66,19 +66,20 @@ in
       # Developer convenience helpers
       nconf = "cd ${cfgPath}";
       nclean = "nh clean all";
+      ndiff = "nvd diff /run/current-system /nix/var/nix/profiles/system";
       nlog = "git log --oneline -n 10";
       nfmt = "nix fmt";
       ncheck = "nix flake check";
     }
     // lib.optionalAttrs (config.networking.hostName == "laptop") {
-      rfluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace";
-      rminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace";
-      ufluid = "sudo nixos-rebuild boot --flake ${cfgPath}#fluid --verbose --show-trace --upgrade";
-      uminimal = "sudo nixos-rebuild boot --flake ${cfgPath}#minimal --verbose --show-trace --upgrade";
+      rfluid = "nh os boot -H fluid";
+      rminimal = "nh os boot -H minimal";
+      ufluid = "nh os boot -H fluid -u";
+      uminimal = "nh os boot -H minimal -u";
     }
     // lib.optionalAttrs (config.networking.hostName == "machine") {
-      rmachine = "sudo nixos-rebuild boot --flake ${cfgPath}#machine --verbose --show-trace";
-      umachine = "sudo nixos-rebuild boot --flake ${cfgPath}#machine --verbose --show-trace --upgrade";
+      rmachine = "nh os boot -H machine";
+      umachine = "nh os boot -H machine -u";
     };
   };
 
@@ -90,6 +91,7 @@ in
   # Automatic workspace loader (loads shell.nix / flake.nix environments instantly)
   programs.direnv = {
     enable = true;
+    silent = true;
     nix-direnv.enable = true;
   };
 

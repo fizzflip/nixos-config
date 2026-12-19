@@ -48,7 +48,7 @@ modules/
 ### Performance & Storage Tuning (`system-tuning/`, `hardware/`)
 
 - **Kernel & CPU Scheduling**:
-  - Stable NixOS kernel (`pkgs.linuxPackages`) by default, Zen kernel (`pkgs.linuxPackages_zen`) on `laptop`, and CachyOS BORE LTO (`x86_64-v4`) in `specialisation.gaming` with `sched-ext` support.
+  - Stable NixOS kernel (`pkgs.linuxPackages`) by default, Zen kernel (`pkgs.linuxPackages_zen`) on `laptop`, and CachyOS BORE LTO (`x86_64-v4`) in `specialisation.gaming` and `specialisation.gaming-xe` with `sched-ext` support.
   - Default CPU scheduling handled by `scx_loader` running `scx_bpfland`.
   - Kernel scheduler autogrouping enabled to protect interactive desktop sessions from compile starvation.
 - **Memory & Swap**:

@@ -40,8 +40,8 @@
     "kernel.unprivileged_bpf_disabled" = 1;
 
     # Network Security Hardening
-    "net.ipv4.conf.all.rp_filter" = 1;
-    "net.ipv4.conf.default.rp_filter" = 1;
+    "net.ipv4.conf.all.rp_filter" = 2; # Match NixOS 26.11 loose reverse-path default
+    "net.ipv4.conf.default.rp_filter" = 2;
     "net.ipv4.conf.all.accept_redirects" = false;
     "net.ipv4.conf.default.accept_redirects" = false;
     "net.ipv4.conf.all.secure_redirects" = false;

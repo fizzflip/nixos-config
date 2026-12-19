@@ -13,6 +13,9 @@
   # Declarative user account lifecycle management (replaces shadow/pam imperative creation)
   services.userborn.enable = true;
 
+  # Export standard XDG Base Directory variables system-wide (NixOS 26.11+)
+  xdg.directories.enable = true;
+
   # Lightweight documentation build policy
   documentation = {
     enable = lib.mkDefault true;

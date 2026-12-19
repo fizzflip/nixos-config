@@ -33,10 +33,20 @@ let
 in
 {
   config = lib.mkIf (config.my.desktop.environment != "none" && !config.my.packages.minimal) {
+    programs.git = {
+      enable = true;
+      config = {
+        init.defaultBranch = "master";
+        pull.rebase = true;
+        diff.algorithm = "histogram";
+        rerere.enabled = true;
+        push.autoSetupRemote = true;
+      };
+    };
+
     environment.systemPackages = [
       pkgs.uv
       pkgs.gh
-      pkgs.git
       pkgs.bun
       pkgs.yarn
       pkgs.pnpm

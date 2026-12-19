@@ -9,7 +9,16 @@ let
   sys = pkgs.stdenv.hostPlatform.system;
 in
 {
-  programs.nh.enable = true;
+  programs.nh = {
+    enable = true;
+    flake = "${config.users.users.${config.my.user.name}.home}/.nixos-config";
+  };
+
+  # Prebuilt nix-index database + comma (`, <cmd>`) on full systems; keep lean targets on programs.sqlite
+  programs.nix-index-database = {
+    enable = !config.my.packages.minimal;
+    comma.enable = !config.my.packages.minimal;
+  };
   environment.systemPackages = [
     # Transfer
     pkgs.curl
@@ -34,6 +43,7 @@ in
     pkgs.fastfetch
     pkgs.powertop
     pkgs.hdparm
+    pkgs.nvd
     inputs.packaging-nixos-apps.packages.${sys}.rockbottom
 
     # Archive Tools

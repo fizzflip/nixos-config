@@ -5,6 +5,25 @@
   inputs,
   ...
 }:
+let
+  gamingBase = {
+    my.packages.gaming.enable = true;
+
+    # CachyOS kernel (x86-64-v4 microarchitecture with BORE scheduler & Clang ThinLTO)
+    boot.kernelPackages =
+      inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux."linuxPackages-cachyos-bore-lto-x86_64-v4";
+
+    # Specialization-specific latency and memory optimizations
+    services.bpftune.enable = false;
+    services.scx-loader.enable = false;
+    boot.kernel.sysctl."kernel.sched_autogroup_enabled" = 0;
+
+    # Low-latency gaming runtime kernel overrides: disable zero-on-alloc overhead
+    boot.kernelParams = [
+      "init_on_alloc=0"
+    ];
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -20,6 +39,7 @@
 
   # Enable Lanzaboote UEFI Secure Boot
   my.security.secureboot.enable = true;
+  boot.lanzaboote.configurationLimit = 2; # Fit base + gaming + gaming-xe UKIs inside 511M ESP
 
   # Zen kernel (upstream nixpkgs interactive desktop tuning with sched-ext support)
   boot.kernelPackages = lib.mkOverride 900 pkgs.linuxPackages_zen;
@@ -50,6 +70,7 @@
     my.services.virtualisation.enable = true;
     my.services.android.enable = true;
     my.services.printing.enable = true;
+    my.services.bluetooth.enable = true;
     users.users.${config.my.user.name}.extraGroups = [ "podman" ];
   };
 
@@ -65,23 +86,15 @@
   };
 
   # Isolated specialisation for Kryoto Desktop gaming stack with CachyOS kernel
-  specialisation.gaming.configuration = {
-    my.packages.gaming.enable = true;
+  specialisation.gaming.configuration = gamingBase;
 
-    # CachyOS kernel (x86-64-v4 microarchitecture with BORE scheduler & Clang ThinLTO)
-    boot.kernelPackages =
-      inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux."linuxPackages-cachyos-bore-lto-x86_64-v4";
-
-    # Specialization-specific latency and memory optimizations
-    services.bpftune.enable = false;
-    services.scx-loader.enable = false;
-    boot.kernel.sysctl."kernel.sched_autogroup_enabled" = 0;
-
-    # Low-latency gaming runtime kernel overrides: zero allocation penalty on i915
-    boot.kernelParams = [
-      "init_on_alloc=0"
-    ];
-  };
+  # Gaming specialisation variant binding the Intel xe kernel graphics driver (drm/xe)
+  # specialisation.gaming-xe.configuration = lib.mkMerge [
+  #   gamingBase
+  #   {
+  #     my.hardware.intelGpu.driver = "xe";
+  #   }
+  # ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

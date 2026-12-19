@@ -30,6 +30,7 @@
     inputs.chaotic.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.nix-flatpak.nixosModules.nix-flatpak
+    inputs.nix-index-database.nixosModules.nix-index
     inputs.packaging-nixos-apps.nixosModules.gaze
     inputs.packaging-nixos-apps.nixosModules.spectranet
   ];

@@ -56,6 +56,13 @@
       download-buffer-size = 33554432; # 32 MiB buffer for high-bandwidth chunk downloads
       tarball-ttl = 604800; # 7 days
       warn-dirty = false;
+      use-xdg-base-directories = true;
+      log-lines = 50;
+      max-build-log-size = 104857600; # 100 MiB cap against runaway build logs
+      min-free = 5 * 1024 * 1024 * 1024; # Trigger GC if free space drops below 5 GiB during builds
+      max-free = 15 * 1024 * 1024 * 1024; # Free up to 15 GiB when triggered
+      keep-going = true; # Continue building independent derivations after a failure
+      http3 = true; # Enable HTTP/3 QUIC transport for binary cache downloads
       auto-allocate-uids = true;
       use-cgroups = true;
       sandbox = true;
